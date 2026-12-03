@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">SSC Prep</string>
+    <string name="app_tagline">Exam &amp; Suggestions · Daily Study Tracker</string>
+    <string name="nav_dashboard">Home</string>
+    <string name="nav_books">Books</string>
+    <string name="nav_tracker">Tracker</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="cd_app_logo">SSC Prep logo</string>
+    <string name="cd_author_avatar">Author Akash Talukder portrait</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_diagram">Question diagram</string>
+</resources>

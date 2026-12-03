@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSC-MCQ PREP | Test Yourself</title>
+  <meta
+    name="description"
+    content="Minimal, artistic SSC exam preparation portal for chapter-wise MCQ practice across Math, Science, Bangla, English, and ICT."
+  />
+
+  <!--
+    =====================================================================
+    GITHUB PAGES IMAGE SETUP:
+    Place these image files in the SAME folder as index.html:
+    - image_18f8a2.png (Used for both the Favicon and Author Profile Picture)
+    - akash.png (Used for the top navbar logo)
+    =====================================================================
+  -->
+  <link rel="icon" type="image/png" href="image_18f8a2.png" />
+  <link rel="apple-touch-icon" href="image_18f8a2.png" />
+
+  <!-- Zero-flash Dark Mode & Theme Initializer -->
+  <script>
+    (function () {
+      try {
+        var savedMode = localStorage.getItem('ssc-mcq-mode');
+        var prefersDark =
+          window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (savedMode === 'dark' || (!savedMode && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+        var savedTheme = localStorage.getItem('ssc-mcq-theme') || 'sky-indigo';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans + Hind Siliguri + IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Hind Siliguri"', 'sans-serif'],
+            bengali: ['"Hind Siliguri"', '"Plus Jakarta Sans"', 'sans-serif'],
+            math: ['"IBM Plex Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root,
+    [data-theme="sky-indigo"] {
+      --accent-primary: #4f46e5;
+      --accent-secondary: #0ea5e9;
+      --mesh-1: rgba(56, 189, 248, 0.16);
+      --mesh-2: rgba(99, 102, 241, 0.14);
+      --mesh-3: rgba(244, 114, 182, 0.09);
+      --canvas-line: rgba(79, 70, 229, 0.17);
+      --canvas-secondary: rgba(14, 165, 233, 0.2);
+      --canvas-glyph: rgba(51, 65, 85, 0.22);
+    }
+
+    [data-theme="emerald-teal"] {
+      --accent-primary: #059669;
+      --accent-secondary: #0d9488;
+      --mesh-1: rgba(52, 211, 153, 0.16);
+      --mesh-2: rgba(20, 184, 166, 0.14);
+      --mesh-3: rgba(56, 189, 248, 0.09);
+      --canvas-line: rgba(5, 150, 105, 0.17);
+      --canvas-secondary: rgba(13, 148, 136, 0.2);
+      --canvas-glyph: rgba(51, 65, 85, 0.22);
+    }
+
+    [data-theme="rose-coral"] {
+      --accent-primary: #e11d48;
+      --accent-secondary: #f97316;
+      --mesh-1: rgba(251, 113, 133, 0.16);
+      --mesh-2: rgba(251, 146, 60, 0.13);
+      --mesh-3: rgba(192, 132, 252, 0.09);
+      --canvas-line: rgba(225, 29, 72, 0.16);
+      --canvas-secondary: rgba(249, 115, 22, 0.18);
+      --canvas-glyph: rgba(51, 65, 85, 0.22);
+    }
+
+    [data-theme="violet-amber"] {
+      --accent-primary: #7c3aed;
+      --accent-secondary: #d97706;
+      --mesh-1: rgba(167, 139, 250, 0.17);
+      --mesh-2: rgba(251, 191, 36, 0.12);
+      --mesh-3: rgba(56, 189, 248, 0.09);
+      --canvas-line: rgba(124, 58, 237, 0.17);
+      --canvas-secondary: rgba(217, 119, 6, 0.18);
+      --canvas-glyph: rgba(51, 65, 85, 0.22);
+    }
+
+    .dark[data-theme="sky-indigo"],
+    .dark {
+      --accent-primary: #818cf8;
+      --accent-secondary: #38bdf8;
+      --mesh-1: rgba(56, 189, 248, 0.14);
+      --mesh-2: rgba(129, 140, 248, 0.14);
+      --mesh-3: rgba(244, 114, 182, 0.08);
+      --canvas-line: rgba(129, 140, 248, 0.22);
+      --canvas-secondary: rgba(56, 189, 248, 0.24);
+      --canvas-glyph: rgba(203, 213, 225, 0.2);
+    }
+
+    .dark[data-theme="emerald-teal"] {
+      --accent-primary: #34d399;
+      --accent-secondary: #2dd4bf;
+      --mesh-1: rgba(52, 211, 153, 0.14);
+      --mesh-2: rgba(45, 212, 191, 0.12);
+      --mesh-3: rgba(56, 189, 248, 0.08);
+      --canvas-line: rgba(52, 211, 153, 0.22);
+      --canvas-secondary: rgba(45, 212, 191, 0.24);
+      --canvas-glyph: rgba(203, 213, 225, 0.2);
+    }
+
+    .dark[data-theme="rose-coral"] {
+      --accent-primary: #fb7185;
+      --accent-secondary: #fb923c;
+      --mesh-1: rgba(251, 113, 133, 0.14);
+      --mesh-2: rgba(251, 146, 60, 0.12);
+      --mesh-3: rgba(192, 132, 252, 0.08);
+      --canvas-line: rgba(251, 113, 133, 0.22);
+      --canvas-secondary: rgba(251, 146, 60, 0.22);
+      --canvas-glyph: rgba(203, 213, 225, 0.2);
+    }
+
+    .dark[data-theme="violet-amber"] {
+      --accent-primary: #a78bfa;
+      --accent-secondary: #fbbf24;
+      --mesh-1: rgba(167, 139, 250, 0.15);
+      --mesh-2: rgba(251, 191, 36, 0.1);
+      --mesh-3: rgba(56, 189, 248, 0.08);
+      --canvas-line: rgba(167, 139, 250, 0.22);
+      --canvas-secondary: rgba(251, 191, 36, 0.2);
+      --canvas-glyph: rgba(203, 213, 225, 0.2);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .artistic-backdrop {
+      background-image:
+        radial-gradient(at 12% 10%, var(--mesh-1) 0px, transparent 48%),
+        radial-gradient(at 88% 16%, var(--mesh-2) 0px, transparent 46%),
+        radial-gradient(at 50% 88%, var(--mesh-3) 0px, transparent 52%);
+    }
+
+    .artistic-grid {
+      background-size: 40px 40px;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    }
+
+    .dark .artistic-grid {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-view {
+      animation: fadeSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-view {
+        animation: none;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 9999px;
+    }
+  </style>
+<script src="/_aistudio-iframe.js?v=29045eb3"></script></head>
+<body class="relative min-h-screen flex flex-col justify-between bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 artistic-backdrop transition-colors duration-200 selection:bg-indigo-100 selection:text-indigo-900 dark:selection:bg-indigo-500/30 dark:selection:text-indigo-100">
+
+  <!-- Subtle Grid + 3D Science/Math/Chemistry Canvas -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 artistic-grid opacity-70"></div>
+  <canvas id="science-canvas-3d" aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 select-none"></canvas>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
+      <a href="#top" onclick="showSubjects(event)" class="flex items-center gap-2.5 group whitespace-nowrap shrink-0">
+        <img
+          id="nav-logo-img"
+          src="akash.png"
+          onerror="this.style.display='none'; document.getElementById('nav-logo-fallback').classList.remove('hidden');"
+          alt="ssc-mcq logo"
+          class="w-9 h-9 rounded-full object-cover border border-slate-200 dark:border-slate-700 shadow-sm group-hover:scale-105 transition-transform"
+        />
+        <span
+          id="nav-logo-fallback"
+          class="hidden w-9 h-9 rounded-full flex items-center justify-center text-xs font-extrabold text-white shadow-sm group-hover:scale-105 transition-transform"
+          style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));"
+        >SSC</span>
+        <span class="font-extrabold text-lg tracking-tight text-slate-900 dark:text-white">ssc-mcq</span>
+      </a>
+
+      <nav class="hidden sm:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#top" onclick="showSubjects(event)" class="hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap shrink-0">Subjects</a>
+        <a href="#author-section" class="hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap shrink-0">Author</a>
+      </nav>
+
+      <div class="flex items-center shrink-0">
+        <a
+          href="#author-section"
+          class="inline-flex items-center gap-1.5 text-sm font-semibold text-white px-4 py-2 rounded-xl shadow-sm hover:opacity-95 transition-all whitespace-nowrap shrink-0"
+          style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));"
+        >
+          <span>Contact with Author</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="top" class="relative z-10 flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 pt-10 sm:pt-12 pb-16">
+
+    <!-- HERO SECTION -->
+    <section class="text-center mb-8 sm:mb-10">
+      <p class="text-xs sm:text-sm font-semibold tracking-wide mb-2.5" style="color: var(--accent-primary);">
+        SSC Exam Preparation · Chapter-wise MCQ Practice
+      </p>
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white" style="text-wrap: balance;">
+        Test Yourself
+      </h1>
+      <p id="sub-instruction" class="mt-3 text-slate-600 dark:text-slate-300 text-base sm:text-lg max-w-xl mx-auto font-bengali leading-relaxed">
+        নিচের যেকোনো একটি বিষয় নির্বাচন করো এবং অধ্যায়ভিত্তিক MCQ অনুশীলন শুরু করো।
+      </p>
+
+      <!-- Minimal Artistic Theme Switcher & Dark Mode Toolbar -->
+      <div class="mt-6 inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 px-3 py-2 rounded-2xl bg-white/85 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200/80 dark:border-slate-800 shadow-sm">
+        <div class="flex items-center gap-1.5 pl-1 pr-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <i data-lucide="palette" class="w-3.5 h-3.5" style="color: var(--accent-primary);"></i>
+          <span class="hidden sm:inline">Theme</span>
+        </div>
+
+        <div class="flex items-center gap-1.5" role="group" aria-label="Color Theme">
+          <button type="button" data-theme-btn="sky-indigo" onclick="setColorTheme('sky-indigo')" aria-label="Sky Prism" class="theme-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold transition-all whitespace-nowrap shrink-0">
+            <span class="w-3 h-3 rounded-full bg-gradient-to-br from-sky-400 to-indigo-600 ring-1 ring-black/10 dark:ring-white/20"></span>
+            <span class="hidden md:inline">Sky Prism</span>
+          </button>
+          <button type="button" data-theme-btn="emerald-teal" onclick="setColorTheme('emerald-teal')" aria-label="Mint Lab" class="theme-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold transition-all whitespace-nowrap shrink-0">
+            <span class="w-3 h-3 rounded-full bg-gradient-to-br from-emerald-400 to-teal-600 ring-1 ring-black/10 dark:ring-white/20"></span>
+            <span class="hidden md:inline">Mint Lab</span>
+          </button>
+          <button type="button" data-theme-btn="rose-coral" onclick="setColorTheme('rose-coral')" aria-label="Rose Coral" class="theme-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold transition-all whitespace-nowrap shrink-0">
+            <span class="w-3 h-3 rounded-full bg-gradient-to-br from-rose-400 to-orange-500 ring-1 ring-black/10 dark:ring-white/20"></span>
+            <span class="hidden md:inline">Rose Coral</span>
+          </button>
+          <button type="button" data-theme-btn="violet-amber" onclick="setColorTheme('violet-amber')" aria-label="Solar Iris" class="theme-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold transition-all whitespace-nowrap shrink-0">
+            <span class="w-3 h-3 rounded-full bg-gradient-to-br from-violet-500 to-amber-500 ring-1 ring-black/10 dark:ring-white/20"></span>
+            <span class="hidden md:inline">Solar Iris</span>
+          </button>
+        </div>
+
+        <span aria-hidden="true" class="w-px h-5 bg-slate-200 dark:bg-slate-700"></span>
+
+        <button
+          type="button"
+          id="dark-mode-toggle"
+          onclick="toggleDarkMode()"
+          aria-label="Toggle Dark Mode"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 transition-colors whitespace-nowrap shrink-0"
+        >
+          <span id="dark-mode-icon"><i data-lucide="moon" class="w-3.5 h-3.5 text-indigo-600"></i></span>
+          <span id="dark-mode-label">Dark</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 1: SUBJECT SELECTION BUTTON GRID (All 12 subjects identically styled) -->
+    <section id="subjects-view" class="animate-view">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+        <!-- 1. General Math -->
+        <button type="button" onclick="openSubject('general-math', 'General Math (সাধারণ গণিত)')" class="subject-card group">
+          <div class="flex items-center gap-4 min-w-0">
+            <div class="w-12 h-12 shrink-0 rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-300 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white dark:group-hover:bg-blue-500 transition-colors">
+              <i data-lucide="calculator" class="w-6 h-6"></i>
+            </div>
+            <div class="min-w-0">
+              <h2 class="subject-title">General Math</h2>
+              <p class="subject-sub">সাধারণ গণিত · ১৭টি অধ্যায়</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="subject-arrow"></i>
+        </button>
+
+        <!-- 2. Higher Math -->
+        <button type="button" onclick="openSubject('higher-math', 'Higher Math (উচ্চতর গণিত)')" class="subject-card group">
+          <div class="flex items-center gap-4 min-w-0">
+            <div class="w-12 h-12 shrink-0 rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white dark:group-hover:bg-indigo-500 transition-colors">
+              <i data-lucide="sigma" class="w-6 h-6"></i>
+            </div>
+            <div class="min-w-0">
+              <h2 class="subject-title">Higher Math</h2>
+              <p class="subject-sub">উচ্চতর গণিত · ১৪টি অধ্যায়</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="subject-arrow"></i>
+        </button>
+
+        <!-- 3. Physics -->
+        <button type="button" onclick="openSubject('physics', 'Physics (পদার্থবিজ্ঞান)')" class="subject-card group">
+          <div class="flex items-center gap-4 min-w-0">
+            <div class="w-12 h-12 shrink-0 rounded-xl bg-amber-50 text-amber-600 dark:bg-amber-500/15 dark:text-amber-300 flex items-center justify-center group-hover:bg-amber-500 group-hover:text-white dark:group-hover:bg-amber-500 transition-colors">
+              <i data-lucide="atom" class="w-6 h-6"></i>
+            </div>
+            <div class="min-w-0">
+              <h2 class="subject-title">Physics</h2>
+              <p class="subject-sub">পদার্থবিজ্ঞান · ১৪টি অধ্যায়</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="subject-arrow"></i>
+        </button>
+
+        <!-- 4. Chemistry -->
+        <button type="button" onclick="openSubject('chemistry', 'Chemistry (রসায়ন)')" class="subject-card group">
+          <div class="flex items-center gap-4 min-w-0">
+            <div class="w-12 h-12 shrink-0 rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-300 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white dark:group-hover:bg-emerald-500 transition-colors">
+              <i data-lucide="flask-conical" class="w-6 h-6"></i>
+            </div>
+            <div class="min-w-0">
+              <h2 class="subject-title">Chemistry</h2>
+              <p class="subject-sub">রসায়ন · ১২টি অধ্যায়</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="subject-arrow"></i>
+        </button>
+
+        <!-- 5. English -->
+        <button type="button" onclick="openSubject('english', 'English (ইংরেজি)')" class="subject-card group">
+          <div class="flex items-center gap-4 min-w-0">
+            <div class="w-12 h-12 shrink-0 rounded-xl bg-purple-50 text-purple-600 dark:bg-purple-500/15 dark:text-purple-300 flex items-center justify-center group-hover:bg-purple-600 group-hover:text-white dark:group-hover:bg-purple-500 transition-colors">
+              <i data-lucide="languages" class="w-6 h-6"></i>
+            </div>
+            <div class="min-w-0">
+              <h2 class="subject-title">English</h2>
+              <p class="subject-sub">ইংরেজি গ্রামার · ৯টি টপিক</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="subject-arrow"></i>
+        </button>
+
+        <!-- 6. Bangla 1st Paper -->
+        <button type="button" onclick="openSubject('bangla-1st', 'Bangla 1st Paper (বাংলা ১ম পত্র)')" class="subject-card group">
+          <div class="flex items-center gap-4 min-w-0">
+            <div class="w-12 h-12 shrink-0 rounded-xl bg-rose-50 text-rose-600 dark:bg-rose-500/15 dark:text-rose-300 flex items-center justify-center group-hover:bg-rose-600 group-hover:text-white dark:group-hover:bg-rose-500 transition-colors">
+              <i data-lucide="book-open" class="w-6 h-6"></i>
+            </div>
+            <div class="min-w-0">
+              <h2 class="subject-title">Bangla 1st paper</h2>
+              <p class="subject-sub">বাংলা ১ম পত্র · গদ্য ও পদ্য</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="subject-arrow"></i>
+        </button>
+
+        <!-- 7. Bangla 2nd Paper -->
+        <button type="button" onclick="openSubject('bangla-2nd', 'Bangla 2nd Paper (বাংলা ২য় পত্র)')" class="subject-card group">
+          <div class="flex items-center gap-4 min-w-0">
+            <div class="w-12 h-12 shrink-0 rounded-xl bg-orange-50 text-orange-600 dark:bg-orange-500/15 dark:text-orange-300 flex items-center justify-center group-hover:bg-orange-600 group-hover:text-white dark:group-hover:bg-orange-500 transition-colors">
+              <i data-lucide="pen-tool" class="w-6 h-6"></i>
+            </div>
+            <div class="min-w-0">
+              <h2 class="subject-title">Bangla 2nd paper</h2>
+              <p class="subject-sub">বাংলা ২য় পত্র · ব্যাকরণ</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="subject-arrow"></i>
+        </button>
+
+        <!-- 8. ICT -->
+        <button type="button" onclick="openSubject('ict', 'ICT (তথ্য ও যোগাযোগ প্রযুক্তি)')" class="subject-card group">
+          <div class="flex items-center gap-4 min-w-0">
+            <div class="w-12 h-12 shrink-0 rounded-xl bg-cyan-50 text-cyan-600 dark:bg-cyan-500/15 dark:text-cyan-300 flex items-center justify-center group-hover:bg-cyan-600 group-hover:text-white dark:group-hover:bg-cyan-500 transition-colors">
+              <i data-lucide="cpu" class="w-6 h-6"></i>
+            </div>
+            <div class="min-w-0">
+              <h2 class="subject-title">ICT</h2>
+              <p class="subject-sub">তথ্য ও যোগাযোগ প্রযুক্তি · ৬টি অধ্যায়</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="subject-arrow"></i>
+        </button>
+
+        <!-- 9. General Science (same unified style) -->
+        <a href="SSC_2027_General_Science_One_Man_Army.html" target="_blank" rel="noopener noreferrer" class="subject-card group">
+          <div class="flex items-center gap-4 min-w-0">
+            <div class="w-12 h-12 shrink-0 rounded-xl bg-sky-50 text-sky-600 dark:bg-sky-500/15 dark:text-sky-300 flex items-center justify-center group-hover:bg-sky-600 group-hover:text-white dark:group-hover:bg-sky-500 transition-colors">
+              <i data-lucide="orbit" class="w-6 h-6"></i>
+            </div>
+            <div class="min-w-0">
+              <h2 class="subject-title">সাধারণ বিজ্ঞান</h2>
+              <p class="subject-sub">General Science · অনুশীলন</p>
+            </div>
+          </div>
+          <i data-lucide="arrow-up-right" class="subject-arrow-ext"></i>
+        </a>
+
+        <!-- 10. Biology (same unified style) -->
+        <a href="SSC_2027_Biology_One_Man_Army.html" target="_blank" rel="noopener noreferrer" class="subject-card group">
+          <div class="flex items-center gap-4 min-w-0">
+            <div class="w-12 h-12 shrink-0 rounded-xl bg-teal-50 text-teal-600 dark:bg-teal-500/15 dark:text-teal-300 flex items-center justify-center group-hover:bg-teal-600 group-hover:text-white dark:group-hover:bg-teal-500 transition-colors">
+              <i data-lucide="dna" class="w-6 h-6"></i>
+            </div>
+            <div class="min-w-0">
+              <h2 class="subject-title">জীববিজ্ঞান</h2>
+              <p class="subject-sub">Biology · অনুশীলন</p>
+            </div>
+          </div>
+          <i data-lucide="arrow-up-right" class="subject-arrow-ext"></i>
+        </a>
+
+        <!-- 11. BGS (same unified style) -->
+        <a href="BGS.html" target="_blank" rel="noopener noreferrer" class="subject-card group">
+          <div class="flex items-center gap-4 min-w-0">
+            <div class="w-12 h-12 shrink-0 rounded-xl bg-lime-50 text-lime-700 dark:bg-lime-500/15 dark:text-lime-300 flex items-center justify-center group-hover:bg-lime-600 group-hover:text-white dark:group-hover:bg-lime-500 transition-colors">
+              <i data-lucide="globe-2" class="w-6 h-6"></i>
+            </div>
+            <div class="min-w-0">
+              <h2 class="subject-title">বাংলাদেশ ও বিশ্বপরিচয়</h2>
+              <p class="subject-sub">BGS · অনুশীলন</p>
+            </div>
+          </div>
+          <i data-lucide="arrow-up-right" class="subject-arrow-ext"></i>
+        </a>
+
+        <!-- 12. Seen / Unseen Comprehension Practice (same unified style) -->
+        <a href="#" onclick="handleDirectPlaceholder(event)" class="subject-card group">
+          <div class="flex items-center gap-4 min-w-0">
+            <div class="w-12 h-12 shrink-0 rounded-xl bg-fuchsia-50 text-fuchsia-600 dark:bg-fuchsia-500/15 dark:text-fuchsia-300 flex items-center justify-center group-hover:bg-fuchsia-600 group-hover:text-white dark:group-hover:bg-fuchsia-500 transition-colors">
+              <i data-lucide="file-text" class="w-6 h-6"></i>
+            </div>
+            <div class="min-w-0">
+              <h2 class="subject-title">Seen / Unseen Comprehension Practice</h2>
+              <p class="subject-sub">English Reading Comprehension</p>
+            </div>
+          </div>
+          <i data-lucide="arrow-up-right" class="subject-arrow-ext"></i>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- VIEW 2: CHAPTER LIST DRAWER -->
+    <section id="chapters-view" class="hidden animate-view">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-200/90 dark:border-slate-800">
+        <button
+          type="button"
+          onclick="showSubjects()"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm hover:bg-slate-100 dark:hover:bg-slate-800 shadow-sm transition-all whitespace-nowrap shrink-0"
+        >
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>সকল বিষয় (Back)</span>
+        </button>
+
+        <h2 id="active-subject-title" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white font-bengali">
+          Subject Title
+        </h2>
+      </div>
+
+      <!-- 1. GENERAL MATH CHAPTERS -->
+      <div id="list-general-math" class="chapter-group hidden grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <a href="SSC_2027_General_Math_One_Man_Army (2).html" class="chapter-btn"><span class="chap-badge">অধ্যায় ১</span><span class="chap-title">EXAM & SUGGESTIONS</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">অধ্যায় ১</span><span class="chap-title">বাস্তব সংখ্যা</span></a>
+        <a href="generalmathsetandfunction.html" class="chapter-btn"><span class="chap-badge">অধ্যায় ২</span><span class="chap-title">সেট ও ফাংশন</span></a>
+        <a href="generalmathalgebricexpression3.html" class="chapter-btn"><span class="chap-badge">অধ্যায় ৩</span><span class="chap-title">বীজগাণিতিক রাশি</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">অধ্যায় ৪</span><span class="chap-title">সূচক ও লগারিদম</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">অধ্যায় ৫</span><span class="chap-title">এক চলকবিশিষ্ট সমীকরণ</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">অধ্যায় ৬</span><span class="chap-title">রেখা, কোণ ও ত্রিভুজ</span></a>
+        <a href="generalmathgeo7.html" class="chapter-btn"><span class="chap-badge">অধ্যায় ৭</span><span class="chap-title">ব্যবহারিক জ্যামিতি</span></a>
+        <a href="generalmathcircle8.html" class="chapter-btn"><span class="chap-badge">অধ্যায় ৮</span><span class="chap-title">বৃত্ত</span></a>
+        <a href="generalmathtrigono9.html" class="chapter-btn"><span class="chap-badge">অধ্যায় ৯</span><span class="chap-title">ত্রিকোণমিতিক অনুপাত</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">অধ্যায় ১০</span><span class="chap-title">দূরত্ব ও উচ্চতা</span></a>
+        <a href="generalmath11.html" class="chapter-btn"><span class="chap-badge">অধ্যায় ১১</span><span class="chap-title">বীজগাণিতিক অনুপাত ও সমানুপাত</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">অধ্যায় ১২</span><span class="chap-title">দুই চলকবিশিষ্ট সরল সহসমীকরণ</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">অধ্যায় ১৩</span><span class="chap-title">সসীম ধারা</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">অধ্যায় ১৪</span><span class="chap-title">অনুপাত, সদৃশতা ও প্রতিসমতা</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">অধ্যায় ১৫</span><span class="chap-title">ক্ষেত্রফল সম্পর্কিত উপপাদ্য ও সম্পাদ্য</span></a>
+        <a href="generalmath16without3.html" class="chapter-btn"><span class="chap-badge">অধ্যায় ১৬</span><span class="chap-title">পরিমিতি</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">অধ্যায় ১৭</span><span class="chap-title">পরিসংখ্যান</span></a>
+      </div>
+
+      <!-- 2. HIGHER MATH CHAPTERS -->
+      <div id="list-higher-math" class="chapter-group hidden grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <a href="SSC_2027_Higher_Math_One_Man_Army.html" class="chapter-btn"><span class="chap-badge">১ম অধ্যায়</span><span class="chap-title">EXAM AND SUGGESTIONS</span></a>
+        <a href="highermathsetandfunction1.html" class="chapter-btn"><span class="chap-badge">১ম অধ্যায়</span><span class="chap-title">সেট ও ফাংশন</span></a>
+        <a href="hmalgebric2.html" class="chapter-btn"><span class="chap-badge">২য় অধ্যায়</span><span class="chap-title">বীজগাণিতিক রাশি</span></a>
+        <a href="highermath3.html" class="chapter-btn"><span class="chap-badge">৩য় অধ্যায়</span><span class="chap-title">জ্যামিতি</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">৪র্থ অধ্যায়</span><span class="chap-title">জ্যামিতিক অঙ্কন</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">৫ম অধ্যায়</span><span class="chap-title">সমীকরণ</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">৬ষ্ঠ অধ্যায়</span><span class="chap-title">অসমতা</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">৭ম অধ্যায়</span><span class="chap-title">অসীম ধারা</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">৮ম অধ্যায়</span><span class="chap-title">ত্রিকোণমিতি</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">৯ম অধ্যায়</span><span class="chap-title">সূচকীয় ও লগারিদমীয় ফাংশন</span></a>
+        <a href="highermath_chapter10_binomial.html" class="chapter-btn"><span class="chap-badge">১০ম অধ্যায়</span><span class="chap-title">দ্বিপদী বিস্তৃতি</span></a>
+        <a href="coordinate_geometry11_mcq.html" class="chapter-btn"><span class="chap-badge">১১তম অধ্যায়</span><span class="chap-title">স্থানাঙ্ক জ্যামিতি</span></a>
+        <a href="highermath_chapter12_vector.html" class="chapter-btn"><span class="chap-badge">১২তম অধ্যায়</span><span class="chap-title">সমতলীয় ভেক্টর</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">১৩তম অধ্যায়</span><span class="chap-title">ঘন জ্যামিতি</span></a>
+        <a href="highermath_chapter14_probability.html" class="chapter-btn"><span class="chap-badge">১৪তম অধ্যায়</span><span class="chap-title">সম্ভাবনা</span></a>
+      </div>
+
+      <!-- 3. PHYSICS CHAPTERS -->
+      <div id="list-physics" class="chapter-group hidden grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <a href="SSC_2027_Physics_One_Man_Army.html" class="chapter-btn"><span class="chap-badge">EXAM & SUGGESTIONS</span><span class="chap-title"></span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">অধ্যায় ১</span><span class="chap-title">ভৌত রাশি এবং পরিমাপ (Physical Quantities and Measurement)</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">অধ্যায় ২</span><span class="chap-title">গতি (Motion)</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">অধ্যায় ৩</span><span class="chap-title">বল (Force)</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">অধ্যায় ৪</span><span class="chap-title">কাজ, ক্ষমতা ও শক্তি (Work, Power and Energy)</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">অধ্যায় ৫</span><span class="chap-title">পদার্থের অবস্থা ও চাপ (State of Matter and Pressure)</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">অধ্যায় ৬</span><span class="chap-title">বস্তুর ওপর তাপের প্রভাব (Effect of Heat on Matter)</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">অধ্যায় ৭</span><span class="chap-title">তরঙ্গ ও শব্দ (Waves and Sound)</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">অধ্যায় ৮</span><span class="chap-title">আলোর প্রতিফলন (Reflection of Light)</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">অধ্যায় ৯</span><span class="chap-title">আলোর প্রতিসরণ (Refraction of Light)</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">অধ্যায় ১০</span><span class="chap-title">স্থির তড়িৎ (Static Electricity)</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">অধ্যায় ১১</span><span class="chap-title">চল তড়িৎ (Current Electricity)</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">অধ্যায় ১২</span><span class="chap-title">তড়িতের চৌম্বক ক্রিয়া (Magnetic Effect of Current)</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">অধ্যায় ১৩</span><span class="chap-title">আধুনিক পদার্থবিজ্ঞান ও ইলেকট্রনিক্স (Modern Physics and Electronics)</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">অধ্যায় ১৪</span><span class="chap-title">জীবন বাঁচাতে পদার্থবিজ্ঞান (Physics to Save Life)</span></a>
+      </div>
+
+      <!-- 4. CHEMISTRY CHAPTERS -->
+      <div id="list-chemistry" class="chapter-group hidden grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <a href="SSC_2027_Chemistry_One_Man_Army.html" class="chapter-btn"><span class="chap-badge">Exam & Suggestions</span><span class="chap-title"></span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">১ম অধ্যায়</span><span class="chap-title">রসায়নের ধারণা (Concept of Chemistry)</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">২য় অধ্যায়</span><span class="chap-title">পদার্থের অবস্থা (States of Matter)</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">৩য় অধ্যায়</span><span class="chap-title">পদার্থের গঠন (Structure of Matter)</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">৪র্থ অধ্যায়</span><span class="chap-title">পর্যায় সারণি (Periodic Table)</span></a>
+        <a href="chemistry5.html" class="chapter-btn"><span class="chap-badge">৫ম অধ্যায়</span><span class="chap-title">রাসায়নিক বন্ধন (Chemical Bond)</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">৬ষ্ঠ অধ্যায়</span><span class="chap-title">মোলের ধারণা ও রাসায়নিক গণনা (Concept of Mole and Chemical Counting)</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">৭ম অধ্যায়</span><span class="chap-title">রাসায়নিক বিক্রিয়া (Chemical Reactions)</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">৮ম অধ্যায়</span><span class="chap-title">রসায়ন ও শক্তি (Chemistry and Energy)</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">৯ম অধ্যায়</span><span class="chap-title">এসিড-ক্ষারক সমতা (Acid-Base Balance)</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">১০ম অধ্যায়</span><span class="chap-title">খনিজ সম্পদ: ধাতু-অধাতু (Mineral Resources: Metal-Nonmetal)</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">১১শ অধ্যায়</span><span class="chap-title">খনিজ সম্পদ: জীবাশ্ম (Mineral Resources: Fossils)</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">১২শ অধ্যায়</span><span class="chap-title">আমাদের জীবনে রসায়ন (Chemistry in Our Lives)</span></a>
+      </div>
+
+      <!-- 5. ENGLISH TOPICS -->
+      <div id="list-english" class="chapter-group hidden grid grid-cols-1 gap-3.5">
+        <a href="nctb_ssc_vocab_arena_multiple_synonyms_antonyms.html" class="chapter-btn"><span class="chap-badge">Topic 9</span><span class="chap-title">Synonyms and Antonyms PRACTICE</span></a>
+        <a href="grammapath-ssc (2).html" class="chapter-btn"><span class="chap-badge">Topic 9</span><span class="chap-title">EXAM AND SUGGESTIONS</span></a>
+        <a href="nctb_ssc_vocab_arena_multiple_synonyms_antonyms.html" class="chapter-btn"><span class="chap-badge">Topic 9</span><span class="chap-title">NCTB board-style synonym and antonym practice</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">Topic 1</span><span class="chap-title">Gap Filling (with and without clues): Articles, prepositions, and context words.</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">Topic 2</span><span class="chap-title">Right Forms of Verbs: Subject-verb agreement, tenses, conditionals, and modals.</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">Topic 3</span><span class="chap-title">Changing / Transforming Sentences: Affirmative to negative, assertive to interrogative/exclamatory, voice, and simple/complex/compound.</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">Topic 4</span><span class="chap-title">Completing Sentences: Conditionals, clauses, and conjunctions.</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">Topic 5</span><span class="chap-title">Suffixes and Prefixes: Changing parts of speech to fit sentence structure.</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">Topic 6</span><span class="chap-title">Tag Questions: Matching auxiliary verbs and polarity with the main clause.</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">Topic 7</span><span class="chap-title">Sentence Connectors: Linking words showing contrast, cause, result, or sequence.</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">Topic 8</span><span class="chap-title">Punctuation: Capitalization, commas, full stops, apostrophes, and quotation marks.</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">Topic 9</span><span class="chap-title">Narration: Converting direct speech to indirect speech</span></a>
+      </div>
+
+      <!-- 6. BANGLA 1ST PAPER -->
+      <div id="list-bangla-1st" class="chapter-group hidden grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <a href="BANGLA_FIRST_PAPER.html" class="chapter-btn"><span class="chap-badge">TIY</span><span class="chap-title">EXAM & SUGGESTIONS</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">অধ্যায় ১</span><span class="chap-title">গদ্য - সুভা</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">অধ্যায় ২</span><span class="chap-title">গদ্য - বই পড়া</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">অধ্যায় ৩</span><span class="chap-title">গদ্য - আম-আঁটির ভেঁপু</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">অধ্যায় ৪</span><span class="chap-title">পদ্য - বঙ্গবাণী</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">অধ্যায় ৫</span><span class="chap-title">পদ্য - কপোতাক্ষ নদ</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">অধ্যায় ৬</span><span class="chap-title">সহপাঠ - কাকতাড়ুয়া ও বহিপীর</span></a>
+      </div>
+
+      <!-- 7. BANGLA 2ND PAPER -->
+      <div id="list-bangla-2nd" class="chapter-group hidden grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <a href="bangla-2nd.html" class="chapter-btn"><span class="chap-badge">পরিচ্ছেদ ১</span><span class="chap-title">Exam & Suggestion Section</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">পরিচ্ছেদ ১</span><span class="chap-title">ভাষা ও বাংলা ভাষা</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">পরিচ্ছেদ ২</span><span class="chap-title">বাংলা ব্যাকরণ ও এর আলোচ্য বিষয়</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">পরিচ্ছেদ ৩</span><span class="chap-title">ধ্বনি ও বর্ণ</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">পরিচ্ছেদ ৪</span><span class="chap-title">সন্ধি</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">পরিচ্ছেদ ৫</span><span class="chap-title">সমাস</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">পরিচ্ছেদ ৬</span><span class="chap-title">কারক ও বিভক্তি</span></a>
+      </div>
+
+      <!-- 8. ICT -->
+      <div id="list-ict" class="chapter-group hidden grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <a href="SSC_2027_ICT_One_Man_Army.html" class="chapter-btn"><span class="chap-badge">EXAM & SUGGESTIONS</span><span class="chap-title"></span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">১ম অধ্যায়</span><span class="chap-title">তথ্য ও যোগাযোগ প্রযুক্তি এবং আমাদের বাংলাদেশ</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">২য় অধ্যায়</span><span class="chap-title">কম্পিউটার ও কম্পিউটার ব্যবহারকারীর নিরাপত্তা</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">৩য় অধ্যায়</span><span class="chap-title">আমার শিক্ষায় ইন্টারনেট</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">৪র্থ অধ্যায়</span><span class="chap-title">আমার লেখালেখি ও হিসাব</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">৫ম অধ্যায়</span><span class="chap-title">মাল্টিমিডিয়া ও গ্রাফিক্স</span></a>
+        <a href="#" class="chapter-btn"><span class="chap-badge">৬ষ্ঠ অধ্যায়</span><span class="chap-title">ডেটাবেজ এর ব্যবহার</span></a>
+      </div>
+    </section>
+
+    <!-- AUTHOR PROFILE CARD SECTION -->
+    <section id="author-section" class="mt-28 sm:mt-32 pt-4 flex flex-col items-center">
+      <div class="relative w-full max-w-sm bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200 dark:border-slate-800 rounded-2xl px-7 pt-20 pb-8 text-center shadow-sm transition-colors">
+        <div class="absolute -top-16 left-1/2 -translate-x-1/2">
+          <img
+            id="author-avatar-img"
+            src="image_18f8a2.png"
+            onerror="this.style.display='none'; document.getElementById('author-avatar-fallback').classList.remove('hidden');"
+            alt="Akash Talukder"
+            class="w-32 h-32 rounded-full object-cover border-4 border-white dark:border-slate-900 shadow-md bg-slate-100 dark:bg-slate-800"
+          />
+          <div
+            id="author-avatar-fallback"
+            class="hidden w-32 h-32 rounded-full border-4 border-white dark:border-slate-900 shadow-md flex items-center justify-center text-3xl font-extrabold text-white tracking-tight"
+            style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));"
+          >AT</div>
+        </div>
+
+        <h3 class="text-2xl sm:text-[26px] font-bold text-slate-900 dark:text-white leading-snug tracking-tight">
+          Akash Talukder
+        </h3>
+
+        <p class="mt-1.5 text-base font-bold text-slate-800 dark:text-slate-200">
+          Author
+        </p>
+
+        <blockquote class="mt-4 text-[15px] leading-relaxed text-slate-500 dark:text-slate-400 font-normal">
+          “You are not special. You're not a beautiful and unique snowflake. You're the same decaying organic matter as everything else. We're all part of the same compost heap. We're all singing, all dancing crap of the world.”
+          <footer class="mt-2 font-medium text-slate-600 dark:text-slate-300">
+            ― Fight Club
+          </footer>
+        </blockquote>
+
+        <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800">
+          <a
+            href="https://www.facebook.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 text-sm font-semibold transition-all shadow-sm"
+          >
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>Contact with Author</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="relative z-10 border-t border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md py-6 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400 transition-colors">
+    <p>&copy; <span id="year" class="tabular-nums"></span> <strong class="text-slate-700 dark:text-slate-200">ssc-mcq</strong> · Built for SSC Students</p>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-sm font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 font-bengali"
+  >
+    <i data-lucide="clock" class="w-4 h-4 text-amber-400 dark:text-amber-600 shrink-0"></i>
+    <span>এই অধ্যায়ের লিংক শীঘ্রই যুক্ত করা হবে!</span>
+  </div>
+
+  <script>
+    lucide.createIcons();
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Style all unified subject cards identically
+    document.querySelectorAll('.subject-card').forEach((card) => {
+      card.className =
+        'subject-card group flex items-center justify-between gap-3 p-5 bg-white/90 dark:bg-slate-900/85 backdrop-blur-sm border border-slate-200/90 dark:border-slate-800 rounded-2xl shadow-sm hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-500/60 hover:-translate-y-0.5 transition-all duration-200 text-left cursor-pointer';
+    });
+    document.querySelectorAll('.subject-title').forEach((el) => {
+      el.className =
+        'subject-title text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-sky-300 transition-colors font-bengali leading-snug';
+    });
+    document.querySelectorAll('.subject-sub').forEach((el) => {
+      el.className =
+        'subject-sub text-sm text-slate-500 dark:text-slate-400 font-bengali truncate';
+    });
+    document.querySelectorAll('.subject-arrow').forEach((el) => {
+      el.classList.add(
+        'w-5', 'h-5', 'shrink-0', 'text-slate-400', 'dark:text-slate-500',
+        'group-hover:text-indigo-600', 'dark:group-hover:text-sky-300',
+        'group-hover:translate-x-1', 'transition-all'
+      );
+    });
+    document.querySelectorAll('.subject-arrow-ext').forEach((el) => {
+      el.classList.add(
+        'w-5', 'h-5', 'shrink-0', 'text-slate-400', 'dark:text-slate-500',
+        'group-hover:text-indigo-600', 'dark:group-hover:text-sky-300',
+        'group-hover:translate-x-0.5', 'group-hover:-translate-y-0.5', 'transition-all'
+      );
+    });
+
+    // Style all chapter buttons
+    document.querySelectorAll('.chapter-btn').forEach((btn) => {
+      btn.setAttribute('target', '_blank');
+      btn.setAttribute('rel', 'noopener noreferrer');
+      btn.className =
+        'chapter-btn group flex items-center justify-between gap-3 p-4 bg-white/90 dark:bg-slate-900/85 backdrop-blur-sm border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm hover:border-indigo-400 dark:hover:border-indigo-500/70 hover:bg-indigo-50/30 dark:hover:bg-slate-800/90 transition-all';
+
+      const badge = btn.querySelector('.chap-badge');
+      const title = btn.querySelector('.chap-title');
+
+      if (badge) {
+        badge.className =
+          'chap-badge shrink-0 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 group-hover:bg-indigo-600 group-hover:text-white dark:group-hover:bg-indigo-500 text-xs sm:text-sm font-bold font-bengali tabular-nums transition-colors';
+      }
+      if (title) {
+        title.className =
+          'chap-title flex-grow text-left text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-100 group-hover:text-indigo-900 dark:group-hover:text-white font-bengali leading-snug';
+      }
+
+      const iconWrapper = document.createElement('span');
+      iconWrapper.className =
+        'shrink-0 text-slate-400 dark:text-slate-500 group-hover:text-indigo-600 dark:group-hover:text-sky-300 group-hover:translate-x-0.5 transition-all';
+      iconWrapper.innerHTML =
+        '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>';
+      btn.appendChild(iconWrapper);
+
+      btn.addEventListener('click', (e) => {
+        const href = btn.getAttribute('href');
+        if (!href || href === '#') {
+          e.preventDefault();
+          showToast();
+        }
+      });
+    });
+
+    function handleDirectPlaceholder(e) {
+      e.preventDefault();
+      showToast();
+    }
+
+    function openSubject(subjectId, subjectTitle) {
+      document.querySelectorAll('.chapter-group').forEach((g) => g.classList.add('hidden'));
+      const targetGroup = document.getElementById('list-' + subjectId);
+      if (targetGroup) targetGroup.classList.remove('hidden');
+
+      document.getElementById('active-subject-title').textContent = subjectTitle;
+      document.getElementById('sub-instruction').textContent = 'নিচের যেকোনো অধ্যায়ে ক্লিক করে পরীক্ষা দাও।';
+      document.getElementById('subjects-view').classList.add('hidden');
+      document.getElementById('chapters-view').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showSubjects(event) {
+      if (event) event.preventDefault();
+      document.getElementById('chapters-view').classList.add('hidden');
+      document.getElementById('subjects-view').classList.remove('hidden');
+      document.getElementById('sub-instruction').textContent =
+        'নিচের যেকোনো একটি বিষয় নির্বাচন করো এবং অধ্যায়ভিত্তিক MCQ অনুশীলন শুরু করো।';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    let toastTimer;
+    function showToast() {
+      const toast = document.getElementById('toast');
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    // Theme & Dark Mode Controls
+    function updateThemeButtons() {
+      const activeTheme = document.documentElement.getAttribute('data-theme') || 'sky-indigo';
+      document.querySelectorAll('.theme-btn').forEach((btn) => {
+        const isActive = btn.getAttribute('data-theme-btn') === activeTheme;
+        btn.setAttribute('aria-pressed', String(isActive));
+        if (isActive) {
+          btn.classList.add('bg-slate-900', 'text-white', 'dark:bg-white', 'dark:text-slate-900', 'shadow-sm');
+          btn.classList.remove('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100', 'dark:hover:bg-slate-800');
+        } else {
+          btn.classList.remove('bg-slate-900', 'text-white', 'dark:bg-white', 'dark:text-slate-900', 'shadow-sm');
+          btn.classList.add('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100', 'dark:hover:bg-slate-800');
+        }
+      });
+    }
+
+    function updateDarkModeUI() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const label = document.getElementById('dark-mode-label');
+      const iconHost = document.getElementById('dark-mode-icon');
+      label.textContent = isDark ? 'Light' : 'Dark';
+      iconHost.innerHTML = isDark
+        ? '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>'
+        : '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+    }
+
+    let canvasColors = { line: '', secondary: '', glyph: '' };
+    function refreshCanvasColors() {
+      const s = getComputedStyle(document.documentElement);
+      canvasColors = {
+        line: s.getPropertyValue('--canvas-line').trim() || 'rgba(79, 70, 229, 0.17)',
+        secondary: s.getPropertyValue('--canvas-secondary').trim() || 'rgba(14, 165, 233, 0.2)',
+        glyph: s.getPropertyValue('--canvas-glyph').trim() || 'rgba(51, 65, 85, 0.22)',
+      };
+    }
+
+    function setColorTheme(themeId) {
+      document.documentElement.setAttribute('data-theme', themeId);
+      try { localStorage.setItem('ssc-mcq-theme', themeId); } catch (e) {}
+      updateThemeButtons();
+      refreshCanvasColors();
+    }
+
+    function toggleDarkMode() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('ssc-mcq-mode', isDark ? 'dark' : 'light'); } catch (e) {}
+      updateDarkModeUI();
+      refreshCanvasColors();
+    }
+
+    updateThemeButtons();
+    updateDarkModeUI();
+    refreshCanvasColors();
+
+    // 3D Math / Physics / Chemistry Ambient Backdrop
+    (function init3DBackdrop() {
+      const canvas = document.getElementById('science-canvas-3d');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const prefersReducedMotion =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const PHI = (1 + Math.sqrt(5)) / 2;
+      const ICO_VERTS = [
+        { x: -1, y: PHI, z: 0 }, { x: 1, y: PHI, z: 0 },
+        { x: -1, y: -PHI, z: 0 }, { x: 1, y: -PHI, z: 0 },
+        { x: 0, y: -1, z: PHI }, { x: 0, y: 1, z: PHI },
+        { x: 0, y: -1, z: -PHI }, { x: 0, y: 1, z: -PHI },
+        { x: PHI, y: 0, z: -1 }, { x: PHI, y: 0, z: 1 },
+        { x: -PHI, y: 0, z: -1 }, { x: -PHI, y: 0, z: 1 }
+      ].map((v) => {
+        const l = Math.hypot(v.x, v.y, v.z);
+        return { x: v.x / l, y: v.y / l, z: v.z / l };
+      });
+
+      const ICO_EDGES = [];
+      for (let i = 0; i < ICO_VERTS.length; i++) {
+        for (let j = i + 1; j < ICO_VERTS.length; j++) {
+          const a = ICO_VERTS[i], b = ICO_VERTS[j];
+          if (Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) < 1.15) ICO_EDGES.push([i, j]);
+        }
+      }
+
+      const GLYPHS = [
+        { text: '∑', xRatio: 0.09, yRatio: 0.16, depth: 0.8, phase: 0.2, size: 22 },
+        { text: 'π', xRatio: 0.9, yRatio: 0.2, depth: 0.7, phase: 1.4, size: 22 },
+        { text: '∫', xRatio: 0.12, yRatio: 0.48, depth: 0.6, phase: 2.1, size: 24 },
+        { text: 'Δx', xRatio: 0.87, yRatio: 0.52, depth: 0.9, phase: 0.7, size: 17 },
+        { text: 'E=mc²', xRatio: 0.1, yRatio: 0.78, depth: 0.7, phase: 3.1, size: 14 },
+        { text: 'H₂O', xRatio: 0.89, yRatio: 0.8, depth: 0.8, phase: 1.9, size: 15 },
+        { text: 'θ', xRatio: 0.24, yRatio: 0.29, depth: 0.5, phase: 2.8, size: 18 },
+        { text: 'λ', xRatio: 0.77, yRatio: 0.34, depth: 0.6, phase: 0.9, size: 19 }
+      ];
+
+      function rotatePoint(p, rx, ry, rz) {
+        const cosX = Math.cos(rx), sinX = Math.sin(rx);
+        const y1 = p.y * cosX - p.z * sinX;
+        const z1 = p.y * sinX + p.z * cosX;
+        const cosY = Math.cos(ry), sinY = Math.sin(ry);
+        const x2 = p.x * cosY + z1 * sinY;
+        const z2 = -p.x * sinY + z1 * cosY;
+        const cosZ = Math.cos(rz), sinZ = Math.sin(rz);
+        return { x: x2 * cosZ - y1 * sinZ, y: x2 * sinZ + y1 * cosZ, z: z2 };
+      }
+
+      function project(p, cx, cy, scale, fov) {
+        const f = fov / (fov + p.z);
+        return { x: cx + p.x * scale * f, y: cy + p.y * scale * f, depth: f };
+      }
+
+      let width = 0, height = 0, px = 0, py = 0, tx = 0, ty = 0;
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+      window.addEventListener('pointermove', (e) => {
+        tx = (e.clientX / Math.max(width, 1) - 0.5) * 2;
+        ty = (e.clientY / Math.max(height, 1) - 0.5) * 2;
+      }, { passive: true });
+
+      function draw(timeMs) {
+        const t = prefersReducedMotion ? 0 : timeMs * 0.00035;
+        px += (tx - px) * 0.04;
+        py += (ty - py) * 0.04;
+        ctx.clearRect(0, 0, width, height);
+
+        const isCompact = width < 768;
+        const { line, secondary, glyph } = canvasColors;
+
+        // 1. 3D Icosahedron (Math)
+        const icx = isCompact ? width * 0.14 : width * 0.13 + px * 14;
+        const icy = isCompact ? height * 0.22 : height * 0.27 + py * 14;
+        const iscale = isCompact ? 46 : 74;
+        const pIco = ICO_VERTS.map((v) =>
+          project(rotatePoint(v, t * 0.9 + py * 0.25, t * 1.15 + px * 0.25, t * 0.4), icx, icy, iscale, 4.2)
+        );
+        ctx.strokeStyle = line;
+        ctx.lineWidth = 1.15;
+        ctx.beginPath();
+        ICO_EDGES.forEach(([i, j]) => {
+          ctx.moveTo(pIco[i].x, pIco[i].y);
+          ctx.lineTo(pIco[j].x, pIco[j].y);
+        });
+        ctx.stroke();
+        ctx.fillStyle = secondary;
+        pIco.forEach((pt) => {
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 1.9 * pt.depth, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // 2. 3D Bohr Atom (Physics)
+        const acx = isCompact ? width * 0.86 : width * 0.86 - px * 16;
+        const acy = isCompact ? height * 0.24 : height * 0.29 - py * 16;
+        const arad = isCompact ? 44 : 72;
+        const tilts = [
+          { rx: 1.05, ry: 0.35, rz: 0.3 },
+          { rx: 1.05, ry: -0.45, rz: 1.35 },
+          { rx: 1.05, ry: 0.45, rz: 2.4 }
+        ];
+        ctx.strokeStyle = secondary;
+        ctx.lineWidth = 1.1;
+        tilts.forEach((tilt, idx) => {
+          ctx.beginPath();
+          for (let s = 0; s <= 48; s++) {
+            const a = (s / 48) * Math.PI * 2;
+            const pr = project(rotatePoint({ x: Math.cos(a), y: Math.sin(a), z: 0 }, tilt.rx + Math.sin(t + idx) * 0.14, tilt.ry + t * 0.5, tilt.rz), acx, acy, arad, 4.2);
+            if (s === 0) ctx.moveTo(pr.x, pr.y);
+            else ctx.lineTo(pr.x, pr.y);
+          }
+          ctx.stroke();
+          const ea = t * (2.6 + idx * 0.5) + idx * 2.1;
+          const ep = project(rotatePoint({ x: Math.cos(ea), y: Math.sin(ea), z: 0 }, tilt.rx + Math.sin(t + idx) * 0.14, tilt.ry + t * 0.5, tilt.rz), acx, acy, arad, 4.2);
+          ctx.fillStyle = line;
+          ctx.beginPath();
+          ctx.arc(ep.x, ep.y, 2.8 * ep.depth, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.fillStyle = secondary;
+        ctx.beginPath();
+        ctx.arc(acx, acy, isCompact ? 3.5 : 4.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 3. 3D Benzene Ring (Chemistry)
+        const ccx = isCompact ? width * 0.84 : width * 0.85 - px * 12;
+        const ccy = isCompact ? height * 0.78 : height * 0.74 + py * 12;
+        const csc = isCompact ? 36 : 56;
+        const hex = [], out = [];
+        for (let k = 0; k < 6; k++) {
+          const a = (k / 6) * Math.PI * 2;
+          hex.push({ x: Math.cos(a), y: Math.sin(a), z: 0 });
+          out.push({ x: Math.cos(a) * 1.45, y: Math.sin(a) * 1.45, z: k % 2 === 0 ? 0.18 : -0.18 });
+        }
+        const pHex = hex.map((v) => project(rotatePoint(v, 0.7 + Math.sin(t * 0.7) * 0.25, t * 0.8, 0.3), ccx, ccy, csc, 4.2));
+        const pOut = out.map((v) => project(rotatePoint(v, 0.7 + Math.sin(t * 0.7) * 0.25, t * 0.8, 0.3), ccx, ccy, csc, 4.2));
+        ctx.strokeStyle = line;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        for (let k = 0; k < 6; k++) {
+          const n = (k + 1) % 6;
+          ctx.moveTo(pHex[k].x, pHex[k].y);
+          ctx.lineTo(pHex[n].x, pHex[n].y);
+          ctx.moveTo(pHex[k].x, pHex[k].y);
+          ctx.lineTo(pOut[k].x, pOut[k].y);
+        }
+        ctx.stroke();
+        ctx.strokeStyle = secondary;
+        ctx.beginPath();
+        for (let s = 0; s <= 32; s++) {
+          const a = (s / 32) * Math.PI * 2;
+          const pr = project(rotatePoint({ x: Math.cos(a) * 0.56, y: Math.sin(a) * 0.56, z: 0 }, 0.7 + Math.sin(t * 0.7) * 0.25, t * 0.8, 0.3), ccx, ccy, csc, 4.2);
+          if (s === 0) ctx.moveTo(pr.x, pr.y);
+          else ctx.lineTo(pr.x, pr.y);
+        }
+        ctx.stroke();
+        pHex.forEach((pt) => {
+          ctx.fillStyle = secondary;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 2.3 * pt.depth, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // 4. 3D Sine Wave Mesh (Math + Physics Wave)
+        const wcx = isCompact ? width * 0.14 : width * 0.12 + px * 10;
+        const wcy = isCompact ? height * 0.82 : height * 0.76 - py * 10;
+        const wsp = isCompact ? 42 : 64;
+        ctx.strokeStyle = secondary;
+        ctx.lineWidth = 1.1;
+        for (let row = -1; row <= 1; row++) {
+          ctx.beginPath();
+          for (let s = 0; s <= 24; s++) {
+            const u = (s / 24) * 2 - 1;
+            const zVal = Math.sin(u * 3.1 + t * 3.2 + row) * 0.26;
+            const pr = project(rotatePoint({ x: u, y: row * 0.35, z: zVal }, 0.9, 0.4 + t * 0.2, -0.2), wcx, wcy, wsp, 4.2);
+            if (s === 0) ctx.moveTo(pr.x, pr.y);
+            else ctx.lineTo(pr.x, pr.y);
+          }
+          ctx.stroke();
+        }
+
+        // 5. Floating Scientific Glyphs
+        if (!isCompact) {
+          ctx.fillStyle = glyph;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          GLYPHS.forEach((item) => {
+            const fx = item.xRatio * width + Math.cos(t * 1.6 + item.phase) * 5 + px * 10 * item.depth;
+            const fy = item.yRatio * height + Math.sin(t * 2.2 + item.phase) * 8 + py * 10 * item.depth;
+            ctx.font = `600 ${item.size}px "IBM Plex Mono", "Plus Jakarta Sans", monospace`;
+            ctx.fillText(item.text, fx, fy);
+          });
+        }
+
+        if (!prefersReducedMotion) requestAnimationFrame(draw);
+      }
+
+      requestAnimationFrame(draw);
+    })();
+  </script>
+</body>
+</html>

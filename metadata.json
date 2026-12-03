@@ -1,0 +1,6 @@
+{
+  "name": "SSC Prep",
+  "description": "Stylish light-colorful SSC student study hour tracker, exam scheduler, and direct Exam & Suggestions app with 3D dashboard progress animations and interactive diagram animations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

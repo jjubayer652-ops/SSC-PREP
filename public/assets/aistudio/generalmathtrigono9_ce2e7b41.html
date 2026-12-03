@@ -1,0 +1,2182 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>অধ্যায় ৯: ত্রিকোণমিতিক অনুপাত MCQ এক্সাম | Instructor: AKASH</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      font-family: "Hind Siliguri", "Inter", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .mono-num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .gradient-header {
+      background: linear-gradient(120deg, #1e293b 0%, #312e81 55%, #0f766e 100%);
+    }
+
+    .option-row {
+      border: 1.5px solid #e2e8f0;
+      background: #ffffff;
+      border-radius: 0.75rem;
+      transition: all 0.14s ease;
+    }
+
+    .option-row:hover {
+      border-color: #6366f1;
+      background: #f8fafc;
+    }
+
+    .option-row.selected {
+      border-color: #4f46e5;
+      background: #eef2ff;
+      color: #1e1b4b;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.14);
+    }
+
+    .option-row.selected .opt-badge {
+      background: #4f46e5;
+      color: #ffffff;
+      border-color: #4f46e5;
+    }
+
+    .opt-badge {
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 0.5rem;
+      transition: all 0.14s ease;
+    }
+
+    /* Prevent iOS/Android mobile auto-zoom on form input focus */
+    input,
+    select,
+    textarea {
+      font-size: 16px !important;
+      line-height: 1.4;
+      transform: none !important;
+      zoom: 1 !important;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-800">
+  <!-- Sticky Header -->
+  <header class="gradient-header text-white sticky top-0 z-30 shadow-md no-print">
+    <div class="max-w-4xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0 font-bold text-sm sm:text-base">
+          sin θ
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-sm sm:text-lg font-bold tracking-tight text-white truncate">
+              অধ্যায় ৯: ত্রিকোণমিতিক অনুপাত
+            </h1>
+            <span class="text-[11px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-300 text-slate-900 mono-num">
+              মোট ৬৫টি প্রশ্ন
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-200 font-medium">
+            Instructor: <span class="font-bold text-white">AKASH</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Live Timer Badge during Exam -->
+      <div id="headerTimerBadge" class="hidden shrink-0">
+        <div class="px-3 py-1.5 rounded-xl bg-white text-slate-900 font-bold text-xs sm:text-sm mono-num shadow flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span id="liveTimerDisplay">00:00</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Exam Progress Bar Strip -->
+    <div id="examProgressBarWrap" class="hidden bg-slate-950/35 border-t border-white/10">
+      <div class="max-w-4xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-white">
+        <div class="font-medium truncate max-w-[62%] sm:max-w-none" id="headerStudentInfo"></div>
+        <div class="flex items-center gap-2.5 mono-num ml-auto">
+          <span>উত্তর: <strong id="answeredCountText" class="text-amber-300">0</strong>/65</span>
+          <div class="w-20 sm:w-28 h-2 rounded-full bg-white/20 overflow-hidden">
+            <div id="progressFill" class="h-full bg-emerald-400 transition-all duration-200" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-4xl mx-auto px-3 sm:px-6 py-5 sm:py-7">
+    <!-- Inline Alert Banner -->
+    <div id="globalNotice" class="hidden mb-4 rounded-xl border border-indigo-200 bg-indigo-50 p-3.5 text-xs sm:text-sm font-medium text-indigo-950 flex items-start justify-between gap-3">
+      <div id="globalNoticeText"></div>
+      <button type="button" id="closeNoticeBtn" class="text-xs font-bold text-indigo-700 underline shrink-0 cursor-pointer">বন্ধ করুন</button>
+    </div>
+
+    <!-- SCREEN 1: STUDENT ENTRY SCREEN -->
+    <section id="entryScreen" class="max-w-xl mx-auto">
+      <div class="card-box p-5 sm:p-7">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
+          <div>
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+              Online MCQ Exam Portal
+            </span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1.5">
+              অধ্যায় ৯: ত্রিকোণমিতিক অনুপাত
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+              Instructor: <strong class="text-indigo-700">AKASH</strong> • মোট ৬৫টি প্রশ্ন • পূর্ণমান: ৬৫
+            </p>
+          </div>
+          <div id="previousAttemptBadge" class="hidden text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-200 shrink-0"></div>
+        </div>
+
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 mb-5 text-xs sm:text-sm text-slate-700 space-y-1">
+          <div class="font-bold text-slate-900">📌 পরীক্ষার্থীদের জন্য নির্দেশনা:</div>
+          <p>১. আপনার <strong>শিক্ষার্থীর নাম</strong> ও <strong>রোল / আইডি</strong> দিয়ে পরীক্ষা শুরু করুন।</p>
+          <p>২. পরীক্ষা চলাকালীন পেজ রিলোড, উত্তর পরিবর্তন ও ব্যয়িত সময় স্বয়ংক্রিয়ভাবে ট্র্যাক হবে।</p>
+          <p>৩. <strong>পরীক্ষা জমা দিন (Submit)</strong> বাটনে ক্লিক করলে প্রাপ্ত নম্বর, বিস্তারিত ব্যাখ্যা দেখতে পাবেন এবং সম্পূর্ণ রিপোর্ট <strong>akashtalukder1998@gmail.com</strong> মেইলে চলে যাবে।</p>
+        </div>
+
+        <form id="studentEntryForm" class="space-y-4" novalidate>
+          <div>
+            <label for="studentName" class="block text-sm font-bold text-slate-800 mb-1">
+              শিক্ষার্থীর নাম <span class="text-rose-600">*</span>
+            </label>
+            <input
+              type="text"
+              id="studentName"
+              required
+              placeholder="আপনার নাম লিখুন"
+              class="w-full px-3.5 py-2.5 text-base rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100"
+            />
+            <p id="nameError" class="hidden text-xs font-semibold text-rose-600 mt-1">
+              অনুগ্রহ করে শিক্ষার্থীর নাম লিখুন।
+            </p>
+          </div>
+
+          <div>
+            <label for="studentRoll" class="block text-sm font-bold text-slate-800 mb-1">
+              রোল / আইডি <span class="text-rose-600">*</span>
+            </label>
+            <input
+              type="text"
+              id="studentRoll"
+              required
+              placeholder="আপনার রোল বা আইডি লিখুন"
+              class="w-full px-3.5 py-2.5 text-base rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 mono-num"
+            />
+            <p id="rollError" class="hidden text-xs font-semibold text-rose-600 mt-1">
+              অনুগ্রহ করে রোল / আইডি লিখুন।
+            </p>
+          </div>
+
+          <div>
+            <label for="examDurationSelect" class="block text-sm font-bold text-slate-800 mb-1">
+              সময় নির্ধারণ
+            </label>
+            <select
+              id="examDurationSelect"
+              class="w-full px-3.5 py-2.5 text-base rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:border-indigo-600"
+            >
+              <option value="0" selected>সময়সীমাহীন (Stopwatch চালু থাকবে)</option>
+              <option value="65">৬৫ মিনিট (প্রতি প্রশ্নে ১ মিনিট)</option>
+              <option value="45">৪৫ মিনিট</option>
+              <option value="30">৩০ মিনিট</option>
+            </select>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-base shadow-sm transition cursor-pointer"
+          >
+            পরীক্ষা শুরু করুন →
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: ACTIVE EXAM SCREEN (SINGLE QUESTION AT A TIME) -->
+    <section id="examScreen" class="hidden space-y-4">
+      <!-- Top Control Card -->
+      <div class="card-box p-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold text-emerald-700">● লাইভ পরীক্ষা চলছে • Instructor: AKASH</div>
+            <div class="text-sm sm:text-base font-bold text-slate-900 mt-0.5" id="examCandidateMeta"></div>
+          </div>
+          <button
+            type="button"
+            id="topSubmitExamBtn"
+            class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold cursor-pointer self-start sm:self-auto"
+          >
+            পরীক্ষা জমা দিন (Submit Exam)
+          </button>
+        </div>
+      </div>
+
+      <!-- Single Active Question Container -->
+      <div id="questionsContainer"></div>
+
+      <!-- Previous / Next / Submit Navigation Bar -->
+      <div class="card-box p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+        <button
+          type="button"
+          id="prevQuestionBtn"
+          class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-45 disabled:pointer-events-none text-slate-800 font-bold text-sm cursor-pointer transition"
+        >
+          ← পূর্ববর্তী প্রশ্ন
+        </button>
+
+        <div class="text-center text-xs sm:text-sm font-bold text-slate-700 mono-num self-center">
+          প্রশ্ন <span id="currentQIndicator" class="text-indigo-700">১</span> / ৬৫ • উত্তর: <span id="bottomAnsweredCount" class="text-emerald-700">0</span>/৬৫
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="nextQuestionBtn"
+            class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm cursor-pointer transition"
+          >
+            পরবর্তী প্রশ্ন →
+          </button>
+          <button
+            type="button"
+            id="bottomSubmitExamBtn"
+            class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm cursor-pointer transition"
+          >
+            পরীক্ষা জমা দিন (Submit Exam)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: POST-SUBMISSION VERIFICATION, SCORE & EXPLANATION SCREEN -->
+    <section id="resultScreen" class="hidden space-y-5">
+      <!-- 1. TOP EMERALD/TEAL AUTO-TRACKING & VERIFICATION CARD (Matches image_8df221.png) -->
+      <div class="rounded-2xl border-2 border-emerald-500 bg-white overflow-hidden shadow-sm">
+        <!-- Emerald Top Header -->
+        <div class="bg-[#059669] text-white px-4 sm:px-6 py-3.5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 font-bold text-xs sm:text-sm">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-white/20 text-white">🛡️</span>
+            <span>• অটো-ট্র্যাকিং ও চেষ্টা যাচাইকরণ By mail</span>
+          </div>
+          <span id="attemptTopPill" class="px-3 py-1 rounded-full bg-white text-[#047857] text-xs font-extrabold shadow-xs shrink-0">
+            ১ম বার চেষ্টা ✓
+          </span>
+        </div>
+
+        <div class="p-4 sm:p-6 space-y-4">
+          <!-- 6 Stat Boxes Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
+              <div class="text-xs text-slate-500 font-medium">শিক্ষার্থীর নাম</div>
+              <div id="trkStudentName" class="text-sm sm:text-base font-bold text-slate-900 mt-0.5 break-words">-</div>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
+              <div class="text-xs text-slate-500 font-medium">রোল / আইডি</div>
+              <div id="trkStudentRoll" class="text-sm sm:text-base font-bold text-slate-900 mt-0.5 mono-num">-</div>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
+              <div class="text-xs text-slate-500 font-medium">মোট চেষ্টার সংখ্যা</div>
+              <div id="trkAttemptText" class="text-sm sm:text-base font-bold text-[#059669] mt-0.5">১ম বার (1st Attempt)</div>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
+              <div class="text-xs text-slate-500 font-medium">পেজ রিলোড / রিফ্রেশ</div>
+              <div id="trkReloadCount" class="text-sm sm:text-base font-bold text-slate-900 mt-0.5 mono-num">০ বার</div>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
+              <div class="text-xs text-slate-500 font-medium">উত্তর পরিবর্তন</div>
+              <div id="trkChangeCount" class="text-sm sm:text-base font-bold text-slate-900 mt-0.5 mono-num">০ বার</div>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
+              <div class="text-xs text-slate-500 font-medium">ব্যয়িত সময়</div>
+              <div id="trkTimeTaken" class="text-sm sm:text-base font-bold text-slate-900 mt-0.5 mono-num">০ মিনিট ০ সেকেন্ড</div>
+            </div>
+          </div>
+
+          <!-- Dark Navy Banner with Start Time, Submit Time & Verification Code -->
+          <div class="rounded-xl bg-[#0f172a] text-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1 text-xs sm:text-sm mono-num">
+              <div><span class="text-slate-400">শুরু:</span> <strong id="trkStartTime" class="text-white">-</strong></div>
+              <div><span class="text-slate-400">জমা:</span> <strong id="trkEndTime" class="text-white">-</strong></div>
+            </div>
+            <div class="sm:text-right">
+              <div class="text-[10px] uppercase tracking-widest text-slate-400 font-semibold">VERIFICATION CODE</div>
+              <div id="trkVerificationCode" class="text-sm sm:text-base font-extrabold text-amber-400 tracking-wider mono-num mt-0.5">
+                EXAM-ATT1-SC00-0000
+              </div>
+            </div>
+          </div>
+
+          <!-- Vibrant Indigo Accent Bar -->
+          <div class="h-3.5 w-full rounded-full bg-indigo-600"></div>
+
+          <!-- Light Green Email Status Box -->
+          <div class="rounded-xl border border-emerald-200 bg-emerald-50/80 p-3.5 sm:p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="text-xs sm:text-sm text-emerald-950 leading-relaxed" id="emailStatusMessage">
+                ✅ <strong>akashtalukder1998@gmail.com</strong> মেইলে সম্পূর্ণ ফলাফল ও তথ্য পাঠানো হচ্ছে...
+                <span class="block text-xs text-emerald-800 mt-0.5">
+                  (প্রথমবার ব্যবহারে FormSubmit থেকে আসা ভেরিফিকেশন লিংকটি ইনবক্স/স্প্যাম থেকে একবার Confirm করে নেবেন)
+                </span>
+              </div>
+              <a
+                id="mailtoDirectBtn"
+                href="#"
+                class="px-3.5 py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-indigo-700 font-bold text-xs inline-flex items-center justify-center gap-1.5 shrink-0 shadow-2xs"
+              >
+                <span>✉️ সরাসরি মেইল করুন</span>
+              </a>
+            </div>
+
+            <!-- Instructor Mail Input Row + Resend Button -->
+            <div class="pt-2.5 border-t border-emerald-200/70 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <label for="instructorMailDisplay" class="text-xs font-semibold text-slate-600 shrink-0">
+                Instructor Mail:
+              </label>
+              <input
+                type="email"
+                id="instructorMailDisplay"
+                value="akashtalukder1998@gmail.com"
+                readonly
+                class="flex-1 px-3 py-1.5 text-base rounded-lg border border-slate-300 bg-white text-slate-800 font-medium focus:outline-none"
+              />
+              <button
+                type="button"
+                id="resendEmailBtn"
+                class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer shrink-0"
+              >
+                পুনরায় পাঠান
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. SCORE SUMMARY & ACTION CARD (Matches image_8df25d.png) -->
+      <div class="card-box p-4 sm:p-6 space-y-4">
+        <!-- 4 Colored Summary Boxes -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center mono-num">
+          <div class="rounded-xl bg-indigo-50/90 border border-indigo-100 p-4">
+            <div class="text-xs font-bold text-indigo-600">প্রাপ্ত নম্বর</div>
+            <div id="sumScoreText" class="text-2xl sm:text-3xl font-extrabold text-indigo-950 mt-1">০/৬৫</div>
+          </div>
+          <div class="rounded-xl bg-emerald-50/90 border border-emerald-100 p-4">
+            <div class="text-xs font-bold text-emerald-700">সঠিক উত্তর</div>
+            <div id="sumCorrectText" class="text-2xl sm:text-3xl font-extrabold text-emerald-800 mt-1">০</div>
+          </div>
+          <div class="rounded-xl bg-rose-50/90 border border-rose-100 p-4">
+            <div class="text-xs font-bold text-rose-600">ভুল উত্তর</div>
+            <div id="sumWrongText" class="text-2xl sm:text-3xl font-extrabold text-rose-800 mt-1">০</div>
+          </div>
+          <div class="rounded-xl bg-slate-100/90 border border-slate-200 p-4">
+            <div class="text-xs font-bold text-slate-600">উত্তর দেননি</div>
+            <div id="sumUnansweredText" class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1">৬৫</div>
+          </div>
+        </div>
+
+        <!-- Dynamic Feedback Banner -->
+        <div id="performanceFeedbackBox" class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-center text-xs sm:text-sm font-medium text-slate-700">
+          এই অধ্যায়ের ত্রিকোণমিতি অংশগুলো পুনরায় পড়ে আবার চেষ্টা করুন।
+        </div>
+
+        <!-- Two Action Buttons -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 no-print">
+          <button
+            type="button"
+            id="retakeExamBtn"
+            class="py-3 px-4 rounded-xl bg-[#111827] hover:bg-slate-800 text-white font-bold text-xs sm:text-sm cursor-pointer transition"
+          >
+            পুনরায় পরীক্ষা দিন (নতুন চেষ্টা হিসেবে গণ্য হবে)
+          </button>
+          <button
+            type="button"
+            id="scrollToReviewBtn"
+            class="py-3 px-4 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-bold text-xs sm:text-sm cursor-pointer transition"
+          >
+            সব উত্তর পর্যালোচনা করুন
+          </button>
+        </div>
+      </div>
+
+      <!-- 3. FILTER TABS & DETAILED QUESTION REVIEW SECTION -->
+      <div id="reviewSectionAnchor" class="space-y-4 pt-1">
+        <!-- Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2 no-print" role="group" aria-label="উত্তর ফিল্টার">
+          <button
+            type="button"
+            data-review-filter="all"
+            class="review-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-xs cursor-pointer"
+          >
+            সব প্রশ্ন (<span id="tabAllCount">৬৫</span>)
+          </button>
+          <button
+            type="button"
+            data-review-filter="wrong"
+            class="review-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 cursor-pointer"
+          >
+            ভুল উত্তর (<span id="tabWrongCount">০</span>)
+          </button>
+          <button
+            type="button"
+            data-review-filter="unanswered"
+            class="review-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 cursor-pointer"
+          >
+            উত্তরহীন (<span id="tabUnansweredCount">৬৫</span>)
+          </button>
+          <button
+            type="button"
+            data-review-filter="correct"
+            class="review-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 cursor-pointer"
+          >
+            সঠিক উত্তর (<span id="tabCorrectCount">০</span>)
+          </button>
+        </div>
+
+        <!-- Review Question Cards Container -->
+        <div id="reviewContainer" class="space-y-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white mt-10 py-4 px-3 sm:px-6 text-center text-xs text-slate-500 no-print">
+    <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1">
+      <span>অধ্যায় ৯: ত্রিকোণমিতিক অনুপাত (মোট ৬৫টি প্রশ্ন) • Instructor: <strong class="text-slate-700">AKASH</strong></span>
+      <span>akashtalukder1998@gmail.com</span>
+    </div>
+  </footer>
+
+  <!-- Submit Confirmation Modal -->
+  <div id="confirmSubmitModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 flex items-center justify-center p-4">
+    <div class="card-box max-w-md w-full p-5 sm:p-6 bg-white">
+      <h3 class="text-lg font-bold text-slate-900">পরীক্ষা জমা দেওয়ার নিশ্চিতকরণ</h3>
+      <p id="confirmSubmitStats" class="text-sm text-slate-700 mt-2"></p>
+      <p class="text-xs text-slate-500 mt-2">
+        জমা দেওয়ার পর আপনার প্রাপ্ত নম্বর, অটো-ট্র্যাকিং রিপোর্ট ও প্রতিটি প্রশ্নের বিস্তারিত ব্যাখ্যা দেখতে পাবেন এবং ফলাফল <strong>akashtalukder1998@gmail.com</strong> মেইলে পাঠানো হবে।
+      </p>
+      <div class="mt-5 flex items-center justify-end gap-2">
+        <button
+          type="button"
+          id="cancelSubmitModalBtn"
+          class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer"
+        >
+          ফিরে যান
+        </button>
+        <button
+          type="button"
+          id="confirmSubmitActionBtn"
+          class="px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer"
+        >
+          হ্যাঁ, জমা দিন ✓
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * COMPLETE 65 MCQ DATASET: অধ্যায় ৯: ত্রিকোণমিতিক অনুপাত
+     * Crisp Unicode superscripts, subscripts & mathematical symbols
+     * =========================================================================
+     */
+    const IMGS = {"I1": "data:image/png;base64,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", "I2": "data:image/png;base64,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", "I3": "data:image/png;base64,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", "I4": "data:image/png;base64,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", "I5": "data:image/png;base64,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", "I6": "data:image/png;base64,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", "I7": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbgAAAC4BAMAAABjk+Q0AAAAMFBMVEX////+/v79/f38/Pz7+/v6+vrf39/R0dHNzc2rq6uCgoJ5eXlmZmZGRkYREREAAAA2r/u7AAAOL0lEQVR42t2de3QU1R3Hv3ceu9lAZDYbhKNSJgmSkCpOQhFF0YX6h6/oaqs9PqLB2pdAxNbHOYTkpFjPqQghiFBBNkFPDeUcm2h7xPqooZwjYnsgDxSJVnbZTTQRk90kcGoSZm7/2M2GkGx2dndms7P3L7Lcmb2f+d7H9/7mN7OEAqBfHXUhlUpm7goAAKVUqUeqFb7cRynlAPzlfm5hSilHsjOe69sGgNIuFAmpphzJRR2loMra5UjBMs/io6BdPFKyOOooaI1dTVXjqZs1jUKeJ6Smcsx8HwZZVTV3EMPRiY34TE2rGfOQzXBw2WXMl1epmVmZNp/h4Nw+9poD/sj16M+G87v8BoNjv2Ba1LRZlKqWG2/eoZwa4SDc2DrXbTg2qm5WNfUc+ZoBso1lwcyMqmrsiZ0cA7iMtZQTVXB03n/eO7NMEJ9ukoy1jquppDw809x7lSDd/HqrhJQrjlweEhxNcg1rnHFH0lTWAwjgaKJyDRGMA8dGUTv/GlgXM+9To8BxTFT1N1FvRQlrGO2ig+NPtfdvXNYvpCSctXrFKn7nHWxKwvlePnv1+vkv9+QYA46Lrvpt1RUm67PteUVHU261a1q7yOSrQQU9ZISYCkmLrltCLqi7j/9D9bUnmrJTTzmJsyhVDtTSehQmv3JRjjmcu/7VX80pehSlM24rbE415cCmy2sliW9QtkNKduWihoOjrpOBxDcqNRBTDs42TV4pEbv5Q7mGEVMNjkhNrZkgksklr2XFpIZjoj6GetZccYNI2woWeDZVeJPaZkYPB1+757dWKK3fF3jXlZwRUguOXla5tFkAzZxVcHbj7QOpBYdT+7xvZwO9XvMq/vlig5hodRMKAKlsiAMAFg/QdqxIodkSAGv27ZEAIAsV9HiyGrEY4SBVBm/rZcGpvJOkdLHCcWm+4N3mbNTS15OTLlY4SFu6grGGQr5WqU9KmxkzHJuuhLoo/6GynRSmEBwcdV8HpSOSqSEpTXTscEy6XCqG6I7Kv08+mxk7HKTGz0YMAJFMLrk06WK1sRjnYOl4I//OIA5tW7qgbXfFQFKb6KiUI3B9FJpFGMHiGko27eJQjuZULGkZoVEGzOs6NxYnm4mO7i5Pu7sr9Fff8YcLu90jqMNtp4uXek7/L5mU42LuloBYMnTepbHhMdqOzNToloB339nN9tBfPbYdFfMP9xalxIQCQCobkxWXhdX0eBKlc8SxzgFg03przv9gHpzKx8ljouODg33L92MmpMAWQUoNOM7SW2U//4NCvlZ5nYgpAQd7yD6PDENTo7yVSCkBx06XHWN0IpLZJVclh4mOaykAIGcdfO7UGN/SumBBW0WyxGqZOK+OM98xBoS2pS31lCdJrJaL73A39Tzsbzr/E6V/4YLPd/v/ngLKUbb6toNjVVKOzV7n3VWSa3CHAgAM79uzfJwZv9XXjRyjTyiAcmnl/QfHTTP7yy9uP8kYvVsC3p3n2+dA+c62o2L+CSXH6N0SkMoGxz/qlIv1U26i413EAYC19FaN/zgHTvrO1KbiaAEHacvgBAvK1JtoTeA4izKBdCjkncqUpuJoAgdH3TcThGKIxDYoW0m2weFYi1I6wX8Qu6lBnsI4uzZwkBqPT7SkENHkOreBEaYMTpOVtuOBvDsmEIieKsg/Vl5pjEh0WOWI1DzxM4aMaHGdc0xRJFoj5ahnc17ORASKZ1b5wM7iASMrB4Z3HZh4WmRxH+0Ga2DloFxavXTi3bds27va1D6nyMDKgTUFkzfGFxtW08+nwmZqtBQAEMsGw23q52ETPTwFVkU7ODaUvDG+WOGk+xNPpx0c7NVd4aYNUsRMBZ2GcBPvfEY6Ld+g7Ej0FkFDOEh134SfeiW+UalJcJxdSzibRSkN23oimT6UazgxsXDaRXF6lrz1dH9YD9N6yc2eNas7EmvENAxRffpK3g1ieIdWsKBt0/rkffRu8m4JguaPJgl4MaLFNVSawHskWnZLUFvxkpPhlVG8eQWdu0sSeY9Ey8ipr9v70SQ2Sz5mLvduLBkwZLcEhJIhbjJhWNzv67azRuyWQP++zt2TjSnZVl9u2rmsyJDKTWafR7cIJxIUq9VyEQfOz30OT7c5UTZTaziI4e1zsGTyTmV/Qmym5nBhQphj+NGQmJxozeHGJ29MYDP5xOREaw/HjuY+h98imI4mIp1DezgiNUaSDsRuapardI9Ea7zOAaAdb8wqiSAKPViwtG19kkWi1SgHIjR/GvGKMaLFNax3JFp75UC5Zfl3RhpPinfWuo5XdI9Ea59y0GPxPt4XqZLs2VvO7SzWWTvt4ejwHdfnRGy0YqtfdfGuOf0Gg0N/t3dN5Hm+x1Zfwb+7sMhQEwoA8aEhNSllAROdbaQJBYBnX+cmu4rBmfvS5rzDrkJjKTf61GeEkgMn1c9Ea+9QAh4szVejqmYR51T26xWr1QkO9roudYmcIt+gbNWJTi84zqI4VLWYSKZmvUy0XnCQGo+riwMRydwsV+nyAj/d4GzTZHXSgUgW13ApJ+gBp1PGZ+/lbc951BmatlkLOnbfrssWQSc46lmWd5e69ire2eu8u0r0oNMrV9dv8a5RWVX27i3nn1/Wbxw4ZVrldWp3NHJWfblp58KpfbAwigkFYE2uPXa1lQM2s0jrCUU3OIhlQ+rnwFwdTLSecKzZV6NaOljhpBo/WKgnHKTqwSgepsnBZnpIUzpd4SZN3pigZ2qdE60rHOx1XdHci5PYWmW7hpFofeG4yDcOLjDRmr6eUF+4cLnPk24RNmj2Aj+d4bh0tfY56CgCGyBBKzhdH5WSTWrtc9DWtF5yrWe9dikBusJRUp1XGI0O9NTsBwaeL9ZjA6R5twSZ6TpAorzY9/k0yonWuVuCTqu87u6oZFBse9eb2ouLDKAcmPC5z2HXfqymn2uxmOs8WwKQ1gxF2zmysIke1uCRV/3hWFM09nnEZjrp/vg3QPrDQaocjPpZ9CLOSQ/FvQFKABxnvuDNG6quCNeg1MebaJQAOEjVXVFLRySuVnkxTpuZCLgwT31GNtHy9vgi0YmAU5F3M6HgfLxxdp3gsgT8SMDI7y2yFrk0+otC7Obm+N7xrQ9cJsCAYUBGmjn6zsFo2iamuc7F84o7nZT7TamwyyGuKw02jJsmO2JoIxMnnS7ekln6c6QX/nHwkV8EpZt+J/NcDL+HqfTfNcO7seRMorzlhrtzAmWyBVb8wCFUO76aXrUzMI8wvKtHzoleAIZ3dd3i+1ZgE9Ut1RguS6cD/1xUa/nkUEAuoUR+yvWmeiecGbxy1gfltcJjvnaxKFa46NbX+b8c+deu8OfkzmwWhCMtNx/rmOEHQBZvOPFCl/Me1W3q7RX8AMi8Z09sww5m2z/ylzclolv6aKAop8OPVWvG52UtR1BWGpwtWYtcusikMgMAgJBWRYLHOezIwmb6UWxWJdpu+dVIOTcZ3JsW9xGx0nFTYI3KruxiIVV3qxw65OIv/rpSGDkOsPFOJbaM71jHnHkSuMyMf+W7GwqdYnAKEV177ODSfCo9GJfuvmiPHYDoCuyVJNKgbI2FLlq4J5ZbrVar1TZ7EjguvXPOgbKab4NKsWkyKwD2WpX2mc04kNFiB9g0uSjoAfhaJZY3q8S4iDNpk8Bh5gcfrLR8+XZQOOaKQRZRRJ+FjLcfbBEBcmUoC0kyHZW3M1JSwIF3QAi9lkja8lk2AKjIfQ7AXdlzssUKiFtaxNEtQlMMNlMXh0Iu/ZvQPxxa5sX35wLAsQdmPaSqee5PqjEXEMXQu4ZpW8EtbasrO6I20TrAUbfiV+AKSed2A4B89cEnT6k4egDpe/wi4BZHf3VZaZ19rXf9g1E/FKr3m8fIZzPcgUa2Fefdpebay2JRixukc4bfP3q9PNcUeF94UM+caLVjbszFM/UgcMHJ5a4DVhVHzPzyPQIQvmfMToIRLL5uh02Y6jF3wVcICChAh8uuz1bRuNM/rJ8BECK8NWaLMGB+zLSrpz+5uiXoyG7H8663UsVaTNJfC1wN4h/TWwf2rufb78hMpm7Jms+FtnJiybCaw6wCAMYkX1jXhlX0RBSRaP27JaUk9Iu6nn0ddSpikb6gYvSCPtyTu31z3uGTmv8MELEKMU8ovUKokWpznwEQvnd8aCIHFaPpHBFzNNXu56iPEd0AMnP6AYDhkKOobGR23wr3yOA5u/EJ52tudceRvsyicVV/+kdx5f5bpRYArNynkXL33OsA4GgqHdkVDKs/trnqvD/KBlUf11Q14ce1SsBmiiaHNsqJt9xIrY1+YMmsYGcjz6hupH/JaF3Sz/9JnXIQsGTC7/j38l+frgJI18eXvaXJ72MzGS+uaRHgaKZJUeRtAkTnU05GmzEnKrW/88N9RA5N1z5MYVncR84WPzpTgTbKvVSyR0TSFBasuWueZtGvxbc86QcyQ7OvzxrjNc8efGlO3HC9fhDhpK1HI+VeX3NA0OJEt393tEaLE7Fp3zORlYOar2KurEk/pcVV4tI9lm4tTBFjGpzJR7ZfflW7YzBUo+Fi7pyrwWmU9I7Tz0S8/8A4VJzqog23tb4qaEM30HqjFlMT2fLfx0kkk8NJB1RoN/ThYJVG0snQ5Cr5X5pzTom024LaMLeozZjrZOocmtBFPgk3jZPUDLpcQdHqx8N/sPCRGVqcp29RpCZNL8bXiXwQg0s/lfZNot6Gn72FsfUlEC7jbsuf912UoC+ba4fyEyGBdFm8I1HCsWYf6JsJfjW9lKDvsWVQ0EEOqViI1ERBlZofpyKclE4pKB3CouxUQ8tcxDdTygH8iXzclGJwH/Q6JQCUUtpemmrK3eukdCRk2nvSlVq9MpAF9H/WeJYEqJDcoAAAAABJRU5ErkJggg==", "I8": "data:image/png;base64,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", "I9": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZEAAAGjBAMAAAAfvTXCAAAAMFBMVEX////+/v79/f3x8fHZ2dm5ubmmpqaPj49tbW1aWlpBQUEaGhoMDAwCAgIBAQEAAADWbbclAAAMSklEQVR42u2dbYxcZRXH//c+M7N9CXEa7LZbE7MWPhq4JG3pTPvhapEGOoljIjWhmq4p2xassVpJE1kzxUaIAWyTokEJ2gSDSJFdoxIQ64wBRAs6E99QcNnVWF8Q6TRK6e68HD90d3Zm587svNyX5xzv+dK7t7ub+e05/+ee57nPc45BWLBn/lQAHzM2XGkvfHUeVLMzh8DM1Oemap++uEDybTC0a7PNJN8CS4tlF5P8EExtIN9I8gewtWQDSSnNlwSfryf5PmMQRLILJLNgbVsWSE7yJlHZeZISwN8pRXBXCQBEpi6RVGzuJMhcInmbPQhWEBVN4Gn+JBcKACQEF/ApKoJmBIBgJRVNvCKBpASYOC2BZDYHExMSSJADSiJAcFnRLMsgqUAQyWkZJGWYRSE+yZnTMkhQlEOi8A8ZJGvNghCfwERooYUWWmihhRZaaKGFFlpooUmxVXHn+4obiHprJsd7Hm/N/WvABm+S+c+viht5kxg1n0wo3jq/sTh38a5E2eIMEsnPk9wWJZtzdF1b88NVpaLFmETdUnPObkzEGZOsHqkxVTDNmWT7gmDOoTDMl0SlK/OXt3xj1Zkr+Y5cSXqeLo1dxq8mJycvOg9vHFwySqeSly6j790FPMLWJWvpIuZ8svwCgKzNVSf78Mz85fX/BuD8QGFAsjldeWj+046cBjC9jWlwZegs5qIrSs/GYY7PDLP0ibLpnvnr2Gvr0lh21V+Ps9X7vE/amclA76dkLEBE8iWrI5/obuYY/QAiSGJUTcsgWTe3C5i/4m/CY1L0XrYhIrp20PMQQTKYLdkiSIwMXYAIkkieHpZBsozKtgySrfN6504ymJ1NiyAxMjWVMCeJXcqCBZCkqG5hi3PepfbgJRkpV4yqByEiunY11FFgTBKt1ztrkhQ9BxEkapzSMkiGFhVS4DsK78WPpMx656dY3KMrtZAF8yZR49URGSRDtPhdIlPFG3vxqAy9J6ichojoyizWO9foUjY9KCO4hqj5tChLnxh7pbzFiuVnrR58oqFK7q1bUmFNkph7i8WfZDc5nQ5nqHgjvbBLRaDeOUaXGiufgAiSRItyYux0YuzEd2SoJEp0UIZPFMo5GT5ZtF7HV/GD2VlbBIlxjI5ABMkAlSwZJKnWtSl5kah8K71zIxmiVnpnRmJk6DhEkMRo1pJBkmqtEl4kkWw5LYMk2baCKyOSyHjbNgaMSJa30zsrkrZ650SixtvpnRNJgv4OESSrl3AJH5LUUhXa2czjt0nZy6WySwQXm+haSu9sosvYia/JCK4b6AULEqIrkm+5pMKMJElVGyJ0shGv5/r/LRqQGDYekKH3gfb5PB+dqHvLRyGCJFk7wcRc8caolBOLa4jSMnyyGaVpGVnwuPNba36KT9DfAAnRZeylr0vR+4wFEdF1oNOmd7pHl9qDX8oIrkSnwaW7T4yddHdBiN5nO3SJ7oo/4LR3kyNJrUgEdxLzE100udSaJEpLL6nwIFnRud41J/loN01tdSaJ5Jda1eZCkqSzEEGyOttVg3SNSXZ312dY47zLwo9lZMHd6V3n6Ep2OH/XPrqMUSnz9xvpZxDhk8gXpRx/30Kd5/N6+2SDK2+xNCAxbCl6v4GetOB2dOk+69WbJNl8aJyn4tUoXpWhkrWOx2E5+mQ7ytMiXKLGO3lrzUHxvehdy+hSo3RKit4vQoZP9sk5NN7drFdfxW/papVL4+gybpFSFGZNb3rX0Cf75bQ26D6f11Lx5lhHu9IYkMSoekQGybq2x+M4KV5eawP20bWlp3xeQ5LB7t5i6UtS19qAOUldawPmJMuod73rRdKP3rUiqW9twJqkobUBa5JYvr+Gw/qQbO11iqVd3uX9cVifSJRNj8tIHm9uaG3AWCeRfMmSQZLq66mokeLVHrwoQyVDvbzF0jK6Mv3qXReSptYGbEn617smJM2tDbiSDPWZcmkzCotubcA0ujIu6F2L6FK2lLfWQ46lzhn6RE5rg0T+Zcsfn3j+VGxTd5MVSaz/LFgTknXu6F0DxY9K2aUS7Xv+rkl0qbHKCYggSSxq6MdWJ8ZOlISohPpbn9cnupaRW3oPmiTlSj6vAUnr1gbMSNqWOmdFMuCiSoIlSXV3HFZfEpVtX8SZD0m71gasSIwMnYAIklg3RSK0Jkm5qpIASZYufcyFxMV8Ptis3tgpZe9mi4Z+DKPLbb0HRrJUawM+JAlXU64ASaLjXRSB0pok5Wo+H+QovA2/KIgYglW2moaI6PJA78FEl7ETX5LxfE8s3dqAR3R10tqAB0knrQ146GSjB0VhOjK3SQxbyi6VAZq1IEEnnbU24ECS7OcEk06Kl9PaIEo0IsMnEZSEZMH3lU8AEhS/dIMvJtFl7JXS4GuNB7PeYKLrgBdTrCBIVJ6elUGSoBlbBIlxrOciEZqReJUF+0/SValznUn6KRKhFUlXrQ20JumqtYHWJCs81bufJClP9e4jSSTv+lusgEiSPRZ9045kdT9FYbQi2e3tEOzjTOv/trWBvtHVbWsDbaNLVGsDCxKiy6O3WAGQbCFP83kfdbIB/8ppEOP9kxg2CVmv66G1gZ468XjW6yNJ0sVDJoEqXk5rgyh5sHEoEJ9ExbQ2uM+jt9a+K97zWa9f0aVGcY8Mva91e/t8YD7Zh4oMl8Ty5S9o45M+8/mzEBFdklobzECGT/aHpc41U7w55vkSqk8kfbQ20IxkncdvsfxT/E2I7hGid6LZawRElzpAj+XpzMf5kwzRLDZP+ScV70h20wVgh4sFVQIj+SY9DETzdDHOnGTu+b6LKh9iTjK3Xhd5wqvd536R1FobbMrSnaxJMrW9HSt9UopHz/hoGqfnLksY8DFncZ3kWquSm7usTMNmTLIN/yzMkxzDNWBrKls9WPtimRt1kINSfENrA+MYjQAwNh2+Pc6NZFFrg2X0GwCR8u2ZO7mRLCqVFqG3ASw/ixVvMRuFF7c2KOeiFmA+g0osHqR6uycZTFOu4UZB2cB1OVQjNi+SvXhqopEEHwbsAqq6PFm6y4LrbAXNAC8CoAlWit/R9NZ6gMpxlABki5wUr5pXtStQl0blIjjpZDA9e3LRrfIE4hGsX78+4LDv7tsdS51PI25EXgJWnXf3s633kiR6pPLdppsFDFfL+4Cb3+cuyaSXLtzqtEtlJR1HCcD4SZdVXm/FHn1irIqfc/hhtceptQEhjgkAwz91e8Ca6jHS6kC2P3Hu0XTz/bWOpc6X00kcAxQddBnk7f5H4cG7Xx77SDOJsc+xtQEhjuk0DCroN3bt//0d6spVTbc3p0sPOZIAL+3PDczktMtIjBcBrGzSrxp3LvoWowlE37h9bARBRpejxZwntDGqHmxFgtsmn4R+JMud50ytWhvEyJuwckHxqur4va1aGxgBZ1ztSBz31UTT5fs0nm44kqQd8Q5bDxRa/A5tfeJom46WPtliqNNjCuh00+lP3Ka1gfLVJ+YwgOp0Z9/8DodP1qa1wQc9OrXhPHbtOFeZfPMr8c58Uo46/eFb6n3YV588lbswoQ5/OtORTiomALMR+zqcaZVWWb6SVAqlU4/mPtuZ4su/tYEbjzfklIdKd7SSmoVpv+Wdi3RI8tyh+OWHGvR+q/3VVg9yZZX9Tx2NDnPhx783Grv6z/UJyZFyywnhO4PYoEodkvz8y/srT0/U3diISsvJx4YASOJvdEhSueuuxhvtGnQP+99pyrj6wR7XVgbTpbGW/3kZTvrLsebw5Ws+0xuJcat1/19argk8Uv61V4t2zr/3zdfO23aup5wpNoPA7Xzt8ZZ5zwgyH9jaUwZ5vXYpfGFTT7mwOqQdSS7ak042vfu14D/7f3rK6hfZC1do5xOr3MdMSydbZb/e4/NEJ1PWhZtU6g7wtx2Tk5OvHkVooYUWWmihhRZaaKGFNjf3MkMS7cy0hYDEzWEhJMOmJcYncSk+QU4GSKSIt2SQDBRNJcQnMCMySDbAVGkRJDZMyCBJA/RfEYKnoomYBJIoYCI6IoDkKADyaDumv2PwFBVBvpVF89BWEhVNIHqQPcn9AEBEv+MOEiOiIog87B3lk31snsTj5hLeD8FTNZKSzd4lcyS8lTIwVUfiQ3Fz72yc6kkYx9cuaiChP3IFSdIiEk+aWftgiakmEnqF40TltilqJqHSt7m5ZfvjdSc3jfqNt5WfTDHiMK54f91X5/8HmuaSFfgrAh4AAAAASUVORK5CYII="};
+
+    const QUESTIONS = [
+      {
+        "id": 1,
+        "q": "চিত্রে, sin θ = কত?",
+        "options": {
+          "a": "12/13",
+          "b": "5/12",
+          "c": "13/12",
+          "d": "5/13"
+        },
+        "ans": "d",
+        "exp": "ΔABC সমকোণী, ∠B = 90°, অতিভুজ AC = 13 এবং BC = 12।<br>AB = √(AC² − BC²) = √(169 − 144) = √25 = 5।<br>θ = ∠ACB এর বিপরীত বাহু AB।<br>sin θ = বিপরীত বাহু/অতিভুজ = AB/AC = 5/13।",
+        "img": "I1"
+      },
+      {
+        "id": 2,
+        "q": "cosec θ = √5/2 হলে, 2 tan θ এর মান কত?",
+        "options": {
+          "a": "1/2",
+          "b": "1",
+          "c": "2",
+          "d": "4"
+        },
+        "ans": "d",
+        "exp": "cosec θ = √5/2 ⇒ sin θ = 2/√5।<br>cos θ = √(1 − sin²θ) = √(1 − 4/5) = √(1/5) = 1/√5।<br>tan θ = sin θ/cos θ = (2/√5) ÷ (1/√5) = 2।<br>∴ 2 tan θ = 2 × 2 = 4।"
+      },
+      {
+        "id": 3,
+        "q": "tan θ = 4/5 হলে (cosec θ / cot θ) = কত?",
+        "options": {
+          "a": "√41/4",
+          "b": "√41/5",
+          "c": "5/√41",
+          "d": "4/√41"
+        },
+        "ans": "b",
+        "exp": "cosec θ / cot θ = (1/sin θ) ÷ (cos θ/sin θ) = 1/cos θ = sec θ।<br>sec θ = √(1 + tan²θ) = √(1 + 16/25) = √(41/25) = √41/5।"
+      },
+      {
+        "id": 4,
+        "q": "যদি tan A = 4/3 হয়, তাহলে √((1 − sin²A)/sin²A) = কত?",
+        "options": {
+          "a": "3/4",
+          "b": "4/5",
+          "c": "5/4",
+          "d": "5/3"
+        },
+        "ans": "a",
+        "exp": "1 − sin²A = cos²A।<br>√(cos²A/sin²A) = cos A/sin A = cot A।<br>cot A = 1/tan A = 3/4।"
+      },
+      {
+        "id": 5,
+        "q": "x sin θ = y হলে cot θ এর মান কোনটি?",
+        "options": {
+          "a": "√(x² − y²)/x",
+          "b": "√(x² − y²)/y",
+          "c": "x/√(x² − y²)",
+          "d": "y/√(x² − y²)"
+        },
+        "ans": "b",
+        "exp": "x sin θ = y ⇒ sin θ = y/x।<br>cos θ = √(1 − sin²θ) = √(1 − y²/x²) = √(x² − y²)/x।<br>cot θ = cos θ/sin θ = {√(x² − y²)/x} ÷ (y/x) = √(x² − y²)/y।"
+      },
+      {
+        "id": 6,
+        "q": "sin θ/x = cos θ/y হলে, sin θ = কত?",
+        "options": {
+          "a": "√(x² + y²)/x",
+          "b": "√(x² − y²)/y",
+          "c": "x/√(x² + y²)",
+          "d": "y/√(x² − y²)"
+        },
+        "ans": "c",
+        "exp": "sin θ/x = cos θ/y ⇒ sin θ/cos θ = x/y ⇒ tan θ = x/y।<br>সমকোণী ত্রিভুজে বিপরীত বাহু = x, সংলগ্ন বাহু = y, অতিভুজ = √(x² + y²)।<br>∴ sin θ = x/√(x² + y²)।"
+      },
+      {
+        "id": 7,
+        "q": "cosec θ = 2 হলে cot θ = কত?",
+        "options": {
+          "a": "1/3",
+          "b": "1/2",
+          "c": "√3/2",
+          "d": "√3"
+        },
+        "ans": "d",
+        "exp": "1 + cot²θ = cosec²θ ⇒ cot²θ = 4 − 1 = 3।<br>∴ cot θ = √3 (সূক্ষ্মকোণে ধনাত্মক)।"
+      },
+      {
+        "id": 8,
+        "q": "sec A = 2 হলে tan A = কত?",
+        "options": {
+          "a": "1/√3",
+          "b": "√3",
+          "c": "√3/2",
+          "d": "2/√3"
+        },
+        "ans": "b",
+        "exp": "1 + tan²A = sec²A ⇒ tan²A = 4 − 1 = 3।<br>∴ tan A = √3।"
+      },
+      {
+        "id": 9,
+        "q": "3 sin B = 1 হলে, cos²B = কত?",
+        "options": {
+          "a": "10/9",
+          "b": "8/9",
+          "c": "√10/3",
+          "d": "2√2/3"
+        },
+        "ans": "b",
+        "exp": "3 sin B = 1 ⇒ sin B = 1/3।<br>cos²B = 1 − sin²B = 1 − 1/9 = 8/9।"
+      },
+      {
+        "id": 10,
+        "q": "tan x = 5/2 হলে cos²x এর মান কত?",
+        "options": {
+          "a": "2/14",
+          "b": "25/29",
+          "c": "21/25",
+          "d": "4/29"
+        },
+        "ans": "d",
+        "exp": "sec²x = 1 + tan²x = 1 + 25/4 = 29/4।<br>cos²x = 1/sec²x = 4/29।"
+      },
+      {
+        "id": 11,
+        "q": "চিত্রের আলোকে tan P + cot R এর মান কত?",
+        "options": {
+          "a": "25/12",
+          "b": "3/2",
+          "c": "7/5",
+          "d": "8/3"
+        },
+        "ans": "b",
+        "exp": "ΔPQR সমকোণী, ∠Q = 90°, অতিভুজ PR = 5, QR = 3।<br>PQ = √(5² − 3²) = √(25 − 9) = 4।<br>tan P = বিপরীত/সংলগ্ন = QR/PQ = 3/4।<br>cot R = সংলগ্ন/বিপরীত = QR/PQ = 3/4।<br>tan P + cot R = 3/4 + 3/4 = 3/2।",
+        "img": "I2"
+      },
+      {
+        "id": 12,
+        "q": "উপরের চিত্রে, tan θ × cot θ এর মান কত?",
+        "options": {
+          "a": "8",
+          "b": "2/√2",
+          "c": "1",
+          "d": "1/(2√2)"
+        },
+        "ans": "c",
+        "exp": "cot θ = 1/tan θ, অর্থাৎ tan θ × cot θ = tan θ × (1/tan θ) = 1।<br>(যে কোনো কোণের জন্য এই মান 1; বাহুর মান লাগে না।)",
+        "img": "I3"
+      },
+      {
+        "id": 13,
+        "q": "চিত্র হতে sin θ sec θ এর মান কত?",
+        "options": {
+          "a": "1/√3",
+          "b": "√3",
+          "c": "1",
+          "d": "2/√3"
+        },
+        "ans": "b",
+        "exp": "sin θ sec θ = sin θ × (1/cos θ) = tan θ।<br>চিত্রে θ কোণের বিপরীত বাহু PQ = √3 এবং সংলগ্ন বাহু QR = 1।<br>tan θ = √3/1 = √3।",
+        "img": "I4"
+      },
+      {
+        "id": 14,
+        "q": "চিত্রে, θ এর মান কত?",
+        "options": {
+          "a": "90°",
+          "b": "60°",
+          "c": "45°",
+          "d": "30°"
+        },
+        "ans": "d",
+        "exp": "ΔABC সমকোণী, ∠B = 90°, অতিভুজ AC = 2 এবং সংলগ্ন বাহু BC = √3।<br>cos θ = BC/AC = √3/2।<br>cos 30° = √3/2 ⇒ θ = 30°।",
+        "img": "I5"
+      },
+      {
+        "id": 15,
+        "q": "উদ্দীপক: চিত্রে BC = 20 মি., ∠ABC = 60°, ∠CAD = 60° এবং AC ⊥ BD। BD এর দৈর্ঘ্য কত? (মূল প্রশ্নের লেখায় ছাপার ভুল থাকায় চিত্রের তথ্য অনুযায়ী নেওয়া হয়েছে)",
+        "options": {
+          "a": "20√3 মি.",
+          "b": "40√3 মি.",
+          "c": "60 মি.",
+          "d": "80 মি."
+        },
+        "ans": "d",
+        "exp": "সমকোণী ΔABC এ tan 60° = AC/BC ⇒ AC = 20 × √3 = 20√3 মি.।<br>সমকোণী ΔACD এ tan 60° = CD/AC ⇒ CD = 20√3 × √3 = 60 মি.।<br>BD = BC + CD = 20 + 60 = 80 মি.।",
+        "img": "I6"
+      },
+      {
+        "id": 16,
+        "q": "চিত্রের আলোকে AC = 2AB হলে, θ এর মান কত ডিগ্রি? (চিত্রে ∠ABC = 90°)",
+        "options": {
+          "a": "15°",
+          "b": "30°",
+          "c": "45°",
+          "d": "60°"
+        },
+        "ans": "b",
+        "exp": "সমকোণী ΔABC এ θ = ∠ACB।<br>sin θ = AB/AC = AB/(2AB) = 1/2।<br>sin 30° = 1/2 ⇒ θ = 30°।",
+        "img": "I7"
+      },
+      {
+        "id": 17,
+        "q": "চিত্রের-\ni. QR = 15\nii. cot P = 8/15\niii. sin θ + sec θ = 409/255\nনিচের কোনটি সঠিক? (চিত্রে PQ = 8, PR = 17, ∠Q = 90°)",
+        "options": {
+          "a": "i ও ii",
+          "b": "i ও iii",
+          "c": "ii ও iii",
+          "d": "i, ii ও iii"
+        },
+        "ans": "d",
+        "exp": "QR = √(PR² − PQ²) = √(289 − 64) = √225 = 15 ✓ (i সঠিক)।<br>cot P = সংলগ্ন/বিপরীত = PQ/QR = 8/15 ✓ (ii সঠিক)।<br>θ = ∠R; sin θ = PQ/PR = 8/17 এবং sec θ = PR/QR = 17/15।<br>sin θ + sec θ = 8/17 + 17/15 = (8 × 15 + 17 × 17)/255 = (120 + 289)/255 = 409/255 ✓ (iii সঠিক)।",
+        "img": "I8"
+      },
+      {
+        "id": 18,
+        "q": "PQR সমকোণী ত্রিভুজের ∠Q = 1 সমকোণ এবং ∠P = 2∠R হলে নিচের কোনটি সঠিক?",
+        "options": {
+          "a": "PR = 2QR",
+          "b": "PQ = 2PR",
+          "c": "PR = 2PQ",
+          "d": "QR = 2PQ"
+        },
+        "ans": "c",
+        "exp": "∠P + ∠R = 90° এবং ∠P = 2∠R ⇒ 3∠R = 90° ⇒ ∠R = 30°, ∠P = 60°।<br>∠R = 30° এর বিপরীত বাহু PQ। sin 30° = PQ/PR = 1/2 ⇒ PR = 2PQ।"
+      },
+      {
+        "id": 19,
+        "q": "ABC সমকোণী ত্রিভুজে ∠C = সমকোণ, ∠B = 2∠A এবং BC = 4 সে.মি. হলে AB এর মান কত?",
+        "options": {
+          "a": "2 সে.মি.",
+          "b": "4 সে.মি.",
+          "c": "6 সে.মি.",
+          "d": "8 সে.মি."
+        },
+        "ans": "d",
+        "exp": "∠A + ∠B = 90° এবং ∠B = 2∠A ⇒ 3∠A = 90° ⇒ ∠A = 30°।<br>∠A এর বিপরীত বাহু BC। sin 30° = BC/AB ⇒ 1/2 = 4/AB ⇒ AB = 8 সে.মি.।"
+      },
+      {
+        "id": 20,
+        "q": "(1 + cot²A)/(1 − cos²A) = কোনটি?",
+        "options": {
+          "a": "cosec⁴A",
+          "b": "sin⁴A",
+          "c": "cot⁴A",
+          "d": "cos⁴A"
+        },
+        "ans": "a",
+        "exp": "1 + cot²A = cosec²A এবং 1 − cos²A = sin²A।<br>প্রদত্ত রাশি = cosec²A/sin²A = cosec²A × cosec²A [কারণ 1/sin²A = cosec²A] = cosec⁴A।"
+      },
+      {
+        "id": 21,
+        "q": "(1 + tan²θ)/(1 − sin²θ) এর মান নিচের কোনটি?",
+        "options": {
+          "a": "sin⁴θ",
+          "b": "cos⁴θ",
+          "c": "cot⁴θ",
+          "d": "sec⁴θ"
+        },
+        "ans": "d",
+        "exp": "1 + tan²θ = sec²θ এবং 1 − sin²θ = cos²θ।<br>রাশিটি = sec²θ/cos²θ = sec²θ × sec²θ = sec⁴θ।"
+      },
+      {
+        "id": 22,
+        "q": "sec θ √(1 − cos²θ) = কত?",
+        "options": {
+          "a": "tan θ",
+          "b": "cot θ",
+          "c": "sin θ",
+          "d": "cos θ"
+        },
+        "ans": "a",
+        "exp": "1 − cos²θ = sin²θ, তাই √(1 − cos²θ) = sin θ।<br>sec θ × sin θ = (1/cos θ) × sin θ = tan θ।"
+      },
+      {
+        "id": 23,
+        "q": "sin θ √(cosec²θ − 1) = কত?",
+        "options": {
+          "a": "cos θ",
+          "b": "tan θ",
+          "c": "cot θ",
+          "d": "sin θ"
+        },
+        "ans": "a",
+        "exp": "cosec²θ − 1 = cot²θ, তাই √(cosec²θ − 1) = cot θ।<br>sin θ × cot θ = sin θ × (cos θ/sin θ) = cos θ।"
+      },
+      {
+        "id": 24,
+        "q": "সমকোণী ত্রিভুজে 50° কোণ অঙ্কনের ক্ষেত্রে নিচের কোনটি সঠিক?",
+        "options": {
+          "a": "ভূমি > লম্ব",
+          "b": "ভূমি < লম্ব",
+          "c": "ভূমি = লম্ব",
+          "d": "লম্ব = অতিভুজ"
+        },
+        "ans": "b",
+        "exp": "50° কোণের জন্য লম্ব/ভূমি = tan 50°। tan 45° = 1 এবং 50° &gt; 45° হওয়ায় tan 50° &gt; 1।<br>অর্থাৎ লম্ব &gt; ভূমি, বা ভূমি &lt; লম্ব।<br>(বড় কোণের বিপরীত বাহু বড় হয়; 50° কোণের বিপরীত বাহু লম্ব, আর অপর সূক্ষ্মকোণ 40° এর বিপরীত বাহু ভূমি।)"
+      },
+      {
+        "id": 25,
+        "q": "চিত্রে BC > AB এবং ΔABC এর ∠ABC = 90°। চিত্রানুযায়ী কোনটি সঠিক?",
+        "options": {
+          "a": "sin θ > 1",
+          "b": "cos θ > 1",
+          "c": "tan θ < 1",
+          "d": "sec θ < 1"
+        },
+        "ans": "c",
+        "exp": "চিত্রে θ = ∠ACB, বিপরীত বাহু AB এবং সংলগ্ন বাহু BC।<br>BC &gt; AB হওয়ায় tan θ = AB/BC &lt; 1 ✓<br>sin θ ও cos θ এর মান সর্বদা 1 এর কম (অতিভুজ সবচেয়ে বড়), তাই ক ও খ ভুল।<br>sec θ = অতিভুজ/সংলগ্ন, যা সর্বদা 1 এর বেশি, তাই ঘ ভুল।",
+        "img": "I9"
+      },
+      {
+        "id": 26,
+        "q": "ত্রিকোণমিতিক সম্পর্কের ক্ষেত্রে-\ni. sin²θ = 1 − cos²θ\nii. sec²θ = 1 + tan²θ\niii. cosec²θ = 1 − tan²θ\nনিচের কোনটি সঠিক?",
+        "options": {
+          "a": "i ও ii",
+          "b": "i ও iii",
+          "c": "ii ও iii",
+          "d": "i, ii ও iii"
+        },
+        "ans": "a",
+        "exp": "i) sin²θ + cos²θ = 1 ⇒ sin²θ = 1 − cos²θ ✓<br>ii) sec²θ = 1 + tan²θ ✓<br>iii) সঠিক সম্পর্ক cosec²θ = 1 + cot²θ; 1 − tan²θ নয় ✗"
+      },
+      {
+        "id": 27,
+        "q": "sec²θ − tan²θ + ½ এর মান কত?",
+        "options": {
+          "a": "−3/2",
+          "b": "−1/2",
+          "c": "1/2",
+          "d": "3/2"
+        },
+        "ans": "d",
+        "exp": "sec²θ − tan²θ = 1।<br>∴ প্রদত্ত রাশি = 1 + ½ = 3/2।"
+      },
+      {
+        "id": 28,
+        "q": "cosec θ + cot θ = 3/2 হলে cot θ − cosec θ = কত?",
+        "options": {
+          "a": "−3/2",
+          "b": "−2/3",
+          "c": "2/3",
+          "d": "3/2"
+        },
+        "ans": "b",
+        "exp": "cosec²θ − cot²θ = 1 ⇒ (cosec θ + cot θ)(cosec θ − cot θ) = 1।<br>(3/2)(cosec θ − cot θ) = 1 ⇒ cosec θ − cot θ = 2/3।<br>∴ cot θ − cosec θ = −2/3।"
+      },
+      {
+        "id": 29,
+        "q": "cosec A − cot A = 1/x হলে, cosec A + cot A = কত?",
+        "options": {
+          "a": "−1/x",
+          "b": "1/x",
+          "c": "x",
+          "d": "(x² + 1)/x"
+        },
+        "ans": "c",
+        "exp": "আমরা জানি cosec²A − cot²A = 1 ⇒ (cosec A + cot A)(cosec A − cot A) = 1।<br>(cosec A + cot A) × (1/x) = 1 ⇒ cosec A + cot A = x।"
+      },
+      {
+        "id": 30,
+        "q": "cot θ − cosec θ = 4/3 হলে cosec θ + cot θ = কত?",
+        "options": {
+          "a": "−3/4",
+          "b": "−4/3",
+          "c": "4/3",
+          "d": "3/4"
+        },
+        "ans": "a",
+        "exp": "cot θ − cosec θ = 4/3 ⇒ cosec θ − cot θ = −4/3।<br>(cosec θ + cot θ)(cosec θ − cot θ) = 1 ⇒ (cosec θ + cot θ) × (−4/3) = 1<br>⇒ cosec θ + cot θ = −3/4।"
+      },
+      {
+        "id": 31,
+        "q": "sec θ + tan θ = 7/2 হলে sec θ = কত?",
+        "options": {
+          "a": "45/28",
+          "b": "53/28",
+          "c": "45/14",
+          "d": "53/14"
+        },
+        "ans": "b",
+        "exp": "sec²θ − tan²θ = 1 ⇒ (sec θ + tan θ)(sec θ − tan θ) = 1।<br>(7/2)(sec θ − tan θ) = 1 ⇒ sec θ − tan θ = 2/7।<br>যোগ করে: 2 sec θ = 7/2 + 2/7 = (49 + 4)/14 = 53/14<br>⇒ sec θ = 53/28।"
+      },
+      {
+        "id": 32,
+        "q": "যদি sec A + tan A = √5 হয়, তবে sin A = কত?",
+        "options": {
+          "a": "√5",
+          "b": "1/√5",
+          "c": "2/3",
+          "d": "3/2"
+        },
+        "ans": "c",
+        "exp": "(sec A + tan A)(sec A − tan A) = 1 ⇒ sec A − tan A = 1/√5।<br>যোগ করে: 2 sec A = √5 + 1/√5 = 6/√5 ⇒ sec A = 3/√5।<br>বিয়োগ করে: 2 tan A = √5 − 1/√5 = 4/√5 ⇒ tan A = 2/√5।<br>sin A = tan A / sec A = (2/√5) ÷ (3/√5) = 2/3।"
+      },
+      {
+        "id": 33,
+        "q": "যদি cosec A + cot A = 1/2 হলে, sec A = কত?",
+        "options": {
+          "a": "5/3",
+          "b": "−5/3",
+          "c": "1/3",
+          "d": "1/√2"
+        },
+        "ans": "b",
+        "exp": "(cosec A + cot A)(cosec A − cot A) = 1 ⇒ cosec A − cot A = 2।<br>যোগ করে: 2 cosec A = 1/2 + 2 = 5/2 ⇒ cosec A = 5/4 ⇒ sin A = 4/5।<br>বিয়োগ করে: 2 cot A = 1/2 − 2 = −3/2 ⇒ cot A = −3/4।<br>cos A = cot A × sin A = (−3/4) × (4/5) = −3/5।<br>∴ sec A = 1/cos A = −5/3।"
+      },
+      {
+        "id": 34,
+        "q": "cos²θ − sin²θ = 2 হলে, cos⁴θ − sin⁴θ = কত?",
+        "options": {
+          "a": "0",
+          "b": "1/2",
+          "c": "1",
+          "d": "2"
+        },
+        "ans": "d",
+        "exp": "cos⁴θ − sin⁴θ = (cos²θ + sin²θ)(cos²θ − sin²θ) = 1 × (cos²θ − sin²θ)<br>= 1 × 2 = 2।"
+      },
+      {
+        "id": 35,
+        "q": "cos²θ − sin²θ = 1/3 হলে, cos⁴θ − sin⁴θ এর মান কত?",
+        "options": {
+          "a": "3",
+          "b": "2",
+          "c": "1",
+          "d": "1/3"
+        },
+        "ans": "d",
+        "exp": "cos⁴θ − sin⁴θ = (cos²θ + sin²θ)(cos²θ − sin²θ)<br>= 1 × 1/3 = 1/3।"
+      },
+      {
+        "id": 36,
+        "q": "ত্রিকোণমিতির ক্ষেত্রে-\ni. sec²θ − 1/cot²θ = 1\nii. tan 2θ × 3/sin 2θ = 3 sec 2θ\niii. sec A √(1 − sin²A) = 1\nনিচের কোনটি সঠিক?",
+        "options": {
+          "a": "i ও ii",
+          "b": "i ও iii",
+          "c": "ii ও iii",
+          "d": "i, ii ও iii"
+        },
+        "ans": "d",
+        "exp": "i) 1/cot²θ = tan²θ, তাই sec²θ − tan²θ = 1 ✓<br>ii) tan 2θ × 3/sin 2θ = (sin 2θ/cos 2θ) × 3/sin 2θ = 3/cos 2θ = 3 sec 2θ ✓<br>iii) √(1 − sin²A) = cos A, তাই sec A × cos A = 1 ✓"
+      },
+      {
+        "id": 37,
+        "q": "sec(90° − θ) = কত?",
+        "options": {
+          "a": "cos θ",
+          "b": "sin θ",
+          "c": "cot θ",
+          "d": "cosec θ"
+        },
+        "ans": "d",
+        "exp": "পূরক কোণের সূত্র: sec(90° − θ) = cosec θ।"
+      },
+      {
+        "id": 38,
+        "q": "sin(90° − θ) = √3/2 হলে θ = কত?",
+        "options": {
+          "a": "30°",
+          "b": "45°",
+          "c": "60°",
+          "d": "90°"
+        },
+        "ans": "a",
+        "exp": "sin(90° − θ) = cos θ।<br>cos θ = √3/2 = cos 30° ⇒ θ = 30°।"
+      },
+      {
+        "id": 39,
+        "q": "cos(90° − θ) = 4/5 হলে cosec θ = কত?",
+        "options": {
+          "a": "5/4",
+          "b": "3/5",
+          "c": "4/5",
+          "d": "4/3"
+        },
+        "ans": "a",
+        "exp": "cos(90° − θ) = sin θ ⇒ sin θ = 4/5।<br>cosec θ = 1/sin θ = 5/4।"
+      },
+      {
+        "id": 40,
+        "q": "ত্রিকোণমিতির সম্পর্কের ক্ষেত্রে-\ni. sin(90° − θ) = sin θ\nii. sec²θ − tan²θ = 1\niii. sin²θ + cos²θ = 1\nনিচের কোনটি সঠিক?",
+        "options": {
+          "a": "i ও ii",
+          "b": "i ও iii",
+          "c": "ii ও iii",
+          "d": "i, ii ও iii"
+        },
+        "ans": "c",
+        "exp": "i) sin(90° − θ) = cos θ, sin θ নয় ✗<br>ii) sec²θ − tan²θ = 1 ✓<br>iii) sin²θ + cos²θ = 1 ✓"
+      },
+      {
+        "id": 41,
+        "q": "θ = 90° এর জন্য নিচের কোনগুলো সংজ্ঞায়িত?",
+        "options": {
+          "a": "cot θ, sec θ",
+          "b": "sin θ, tan θ",
+          "c": "cosec θ, sec θ",
+          "d": "cot θ, cos θ"
+        },
+        "ans": "d",
+        "exp": "θ = 90° হলে sec 90° = 1/cos 90° = 1/0 এবং tan 90° = sin 90°/cos 90° = 1/0, তাই sec θ ও tan θ সংজ্ঞায়িত নয়।<br>cot 90° = cos 90°/sin 90° = 0 এবং cos 90° = 0 — দুটিই সংজ্ঞায়িত।<br>∴ cot θ, cos θ।"
+      },
+      {
+        "id": 42,
+        "q": "tan(60° − θ) = 1/√3 হলে θ = কত?",
+        "options": {
+          "a": "45°",
+          "b": "30°",
+          "c": "15°",
+          "d": "0°"
+        },
+        "ans": "b",
+        "exp": "tan 30° = 1/√3।<br>∴ 60° − θ = 30° ⇒ θ = 30°।"
+      },
+      {
+        "id": 43,
+        "q": "sin(60° − θ) = 1/2 হলে, tan θ = কত?",
+        "options": {
+          "a": "1/√3",
+          "b": "1/2",
+          "c": "√3/2",
+          "d": "√3"
+        },
+        "ans": "a",
+        "exp": "sin 30° = 1/2 ⇒ 60° − θ = 30° ⇒ θ = 30°।<br>tan θ = tan 30° = 1/√3।"
+      },
+      {
+        "id": 44,
+        "q": "sin(90° − 3θ) = 1/√2 হলে, θ এর মান কত?",
+        "options": {
+          "a": "15°",
+          "b": "45°",
+          "c": "60°",
+          "d": "30°"
+        },
+        "ans": "a",
+        "exp": "sin 45° = 1/√2।<br>90° − 3θ = 45° ⇒ 3θ = 45° ⇒ θ = 15°।"
+      },
+      {
+        "id": 45,
+        "q": "sin(A − B) = 1/2 এবং B = 30° হলে, A এর মান কত?",
+        "options": {
+          "a": "0°",
+          "b": "30°",
+          "c": "60°",
+          "d": "45°"
+        },
+        "ans": "c",
+        "exp": "sin 30° = 1/2 ⇒ A − B = 30°।<br>A − 30° = 30° ⇒ A = 60°।"
+      },
+      {
+        "id": 46,
+        "q": "2 cos(θ − 30°) = √3 হলে, θ এর মান কত?",
+        "options": {
+          "a": "90°",
+          "b": "60°",
+          "c": "25°",
+          "d": "60°"
+        },
+        "ans": "b",
+        "exp": "cos(θ − 30°) = √3/2 = cos 30°।<br>θ − 30° = 30° ⇒ θ = 60°।"
+      },
+      {
+        "id": 47,
+        "q": "tan(θ/3) = 1 হলে, θ এর মান কত?",
+        "options": {
+          "a": "60°",
+          "b": "90°",
+          "c": "135°",
+          "d": "135°"
+        },
+        "ans": "c",
+        "exp": "tan 45° = 1।<br>θ/3 = 45° ⇒ θ = 45° × 3 = 135°।"
+      },
+      {
+        "id": 48,
+        "q": "tan 3A = √3 হলে, A = কত?",
+        "options": {
+          "a": "45°",
+          "b": "30°",
+          "c": "20°",
+          "d": "15°"
+        },
+        "ans": "c",
+        "exp": "tan 60° = √3।<br>3A = 60° ⇒ A = 20°।"
+      },
+      {
+        "id": 49,
+        "q": "A − B = 30° এবং cot A = 1 হলে, B এর মান কত?",
+        "options": {
+          "a": "0°",
+          "b": "15°",
+          "c": "30°",
+          "d": "45°"
+        },
+        "ans": "b",
+        "exp": "cot A = 1 = cot 45° ⇒ A = 45°।<br>A − B = 30° ⇒ B = A − 30° = 45° − 30° = 15°।"
+      },
+      {
+        "id": 50,
+        "q": "1 + tan²θ = 4 হলে, θ এর মান কত?",
+        "options": {
+          "a": "0°",
+          "b": "60°",
+          "c": "30°",
+          "d": "45°"
+        },
+        "ans": "b",
+        "exp": "1 + tan²θ = sec²θ = 4 ⇒ sec θ = 2 ⇒ cos θ = 1/2।<br>cos 60° = 1/2 ⇒ θ = 60°।"
+      },
+      {
+        "id": 51,
+        "q": "sin²A = 1/2 হলে, cos 2A = কত?",
+        "options": {
+          "a": "1/√2",
+          "b": "1/2",
+          "c": "1",
+          "d": "0"
+        },
+        "ans": "d",
+        "exp": "সূত্র: cos 2A = 1 − 2 sin²A।<br>cos 2A = 1 − 2 × 1/2 = 1 − 1 = 0।"
+      },
+      {
+        "id": 52,
+        "q": "sin θ = cos θ হলে, θ = কত?",
+        "options": {
+          "a": "45°",
+          "b": "60°",
+          "c": "60°",
+          "d": "0°"
+        },
+        "ans": "a",
+        "exp": "sin θ = cos θ ⇒ sin θ/cos θ = 1 ⇒ tan θ = 1 = tan 45°।<br>∴ θ = 45°।"
+      },
+      {
+        "id": 53,
+        "q": "sin 5A = cos 5A হলে, A এর মান কত?",
+        "options": {
+          "a": "45°",
+          "b": "30°",
+          "c": "9°",
+          "d": "6°"
+        },
+        "ans": "c",
+        "exp": "sin 5A = cos 5A ⇒ tan 5A = 1 = tan 45° ⇒ 5A = 45°<br>⇒ A = 9°।"
+      },
+      {
+        "id": 54,
+        "q": "sin 3A = cos 3A হলে, tan 4A = কত?",
+        "options": {
+          "a": "√3",
+          "b": "1",
+          "c": "√3/2",
+          "d": "1/√3"
+        },
+        "ans": "a",
+        "exp": "sin 3A = cos 3A ⇒ tan 3A = 1 ⇒ 3A = 45° ⇒ A = 15°।<br>tan 4A = tan 60° = √3।"
+      },
+      {
+        "id": 55,
+        "q": "cos A = sin A হলে, 2 sin A cos A = কত?",
+        "options": {
+          "a": "0",
+          "b": "1",
+          "c": "1/2",
+          "d": "2"
+        },
+        "ans": "b",
+        "exp": "cos A = sin A ⇒ tan A = 1 ⇒ A = 45°।<br>2 sin 45° cos 45° = 2 × (1/√2) × (1/√2) = 2 × 1/2 = 1।"
+      },
+      {
+        "id": 56,
+        "q": "sin 3A = cosec 3A হলে A এর মান কত?",
+        "options": {
+          "a": "10°",
+          "b": "15°",
+          "c": "30°",
+          "d": "60°"
+        },
+        "ans": "c",
+        "exp": "cosec 3A = 1/sin 3A।<br>sin 3A = 1/sin 3A ⇒ sin²3A = 1 ⇒ sin 3A = 1 (সূক্ষ্মকোণে ধনাত্মক)।<br>sin 90° = 1 ⇒ 3A = 90° ⇒ A = 30°।"
+      },
+      {
+        "id": 57,
+        "q": "tan 6A = sec 6A হলে, A এর মান কত?",
+        "options": {
+          "a": "0°",
+          "b": "15°",
+          "c": "30°",
+          "d": "60°"
+        },
+        "ans": "b",
+        "exp": "tan 6A = sec 6A ⇒ sin 6A/cos 6A = 1/cos 6A ⇒ sin 6A = 1।<br>sin 90° = 1 ⇒ 6A = 90° ⇒ A = 15°।"
+      },
+      {
+        "id": 58,
+        "q": "3sin²θ − 4cos²θ = 0 হলে, tan θ = কত?",
+        "options": {
+          "a": "3/4",
+          "b": "4/3",
+          "c": "3/2",
+          "d": "2/3"
+        },
+        "ans": "b",
+        "exp": "3sin²θ = 4cos²θ ⇒ sin²θ/cos²θ = 4/3 ⇒ tan²θ = 4/3।<br>∴ tan θ = 2/√3।<br>(লক্ষ্য করুন: tan θ = 2/√3 প্রদত্ত অপশনগুলোর কোনোটির সমান নয়; tan²θ = 4/3 হলো অপশন খ এর মান। সম্ভবত প্রশ্নে tan²θ হওয়ার কথা ছিল।)"
+      },
+      {
+        "id": 59,
+        "q": "cos 2θ − sin 2θ = 1 হলে, θ এর মান কত?",
+        "options": {
+          "a": "0°",
+          "b": "45°",
+          "c": "60°",
+          "d": "90°"
+        },
+        "ans": "a",
+        "exp": "θ = 0° বসিয়ে: cos 0° − sin 0° = 1 − 0 = 1 ✓।<br>θ = 45° বসালে cos 90° − sin 90° = −1 ✗।<br>θ = 60° বসালে cos 120° − sin 120° ≠ 1 ✗।<br>θ = 90° বসালে cos 180° − sin 180° = −1 ✗।<br>∴ θ = 0°।"
+      },
+      {
+        "id": 60,
+        "q": "যদি sin θ + cos θ = 1 হলে, 3 sin θ cos θ = কত?",
+        "options": {
+          "a": "0",
+          "b": "1/3",
+          "c": "1/2",
+          "d": "1"
+        },
+        "ans": "a",
+        "exp": "sin θ + cos θ = 1 এর উভয় পক্ষ বর্গ করে:<br>sin²θ + cos²θ + 2 sin θ cos θ = 1 ⇒ 1 + 2 sin θ cos θ = 1<br>⇒ sin θ cos θ = 0।<br>∴ 3 sin θ cos θ = 0।"
+      },
+      {
+        "id": 61,
+        "q": "(sec x + tan x)/(sec x − tan x) = 3 হলে, sin x = কত?",
+        "options": {
+          "a": "−1/2",
+          "b": "1/2",
+          "c": "1",
+          "d": "2"
+        },
+        "ans": "b",
+        "exp": "লব ও হরকে cos x দ্বারা গুণ করলে: (1 + sin x)/(1 − sin x) = 3।<br>1 + sin x = 3 − 3 sin x ⇒ 4 sin x = 2 ⇒ sin x = 1/2।"
+      },
+      {
+        "id": 62,
+        "q": "0° ≤ θ ≤ 90° এর জন্য, sin θ এর সর্বোচ্চ মান কত?",
+        "options": {
+          "a": "−1",
+          "b": "0",
+          "c": "1/2",
+          "d": "1"
+        },
+        "ans": "d",
+        "exp": "0° থেকে 90° পর্যন্ত sin θ এর মান 0 থেকে 1 পর্যন্ত বাড়ে।<br>sin 90° = 1, তাই সর্বোচ্চ মান 1।"
+      },
+      {
+        "id": 63,
+        "q": "0° ≤ θ ≤ 90° হলে 2cos²θ + 3 sin θ − 3 = 0 সমীকরণের সমাধান নিচের কোনটি?",
+        "options": {
+          "a": "0°",
+          "b": "30°",
+          "c": "60°",
+          "d": "45°"
+        },
+        "ans": "b",
+        "exp": "cos²θ = 1 − sin²θ বসিয়ে: 2(1 − sin²θ) + 3 sin θ − 3 = 0<br>⇒ −2 sin²θ + 3 sin θ − 1 = 0 ⇒ 2 sin²θ − 3 sin θ + 1 = 0<br>⇒ (2 sin θ − 1)(sin θ − 1) = 0 ⇒ sin θ = 1/2 অথবা sin θ = 1।<br>θ = 30° অথবা 90°। প্রদত্ত বিকল্পগুলোর মধ্যে θ = 30°।"
+      },
+      {
+        "id": 64,
+        "q": "ABC সমকোণী ত্রিভুজে অতিভুজ AC = 2, AB = 1 (∠B = 90°)।\ni. ∠ACB = 30°\nii. tan A = √3\niii. sin(A + C) = 0\nনিচের কোনটি সঠিক?",
+        "options": {
+          "a": "i",
+          "b": "ii",
+          "c": "i ও ii",
+          "d": "ii ও iii"
+        },
+        "ans": "c",
+        "exp": "BC = √(AC² − AB²) = √(4 − 1) = √3।<br>i) sin C = AB/AC = 1/2 ⇒ ∠ACB = 30° ✓<br>ii) tan A = BC/AB = √3/1 = √3 ✓<br>iii) A + C = 90°, sin 90° = 1 ≠ 0 ✗"
+      },
+      {
+        "id": 65,
+        "q": "ΔABC এ ∠C = এক সমকোণ এবং ∠A = 60° হলে (tan A − tan B)/(1 + tan A tan B) এর মান কত?",
+        "options": {
+          "a": "√3",
+          "b": "1",
+          "c": "1/√3",
+          "d": "0"
+        },
+        "ans": "c",
+        "exp": "∠A + ∠B = 90° ⇒ ∠B = 90° − 60° = 30°।<br>সূত্র: (tan A − tan B)/(1 + tan A tan B) = tan(A − B)।<br>= tan(60° − 30°) = tan 30° = 1/√3।<br>(সরাসরি যাচাই: tan 60° = √3, tan 30° = 1/√3; লব = √3 − 1/√3 = 2/√3, হর = 1 + 1 = 2; ভাগফল = 1/√3।)"
+      }
+    ];
+
+    const TARGET_EMAIL = "akashtalukder1998@gmail.com";
+    const INSTRUCTOR_NAME = "AKASH";
+    const OPT_LABELS_BN = { a: "ক", b: "খ", c: "গ", d: "ঘ" };
+    const STORAGE_ATTEMPTS_KEY = "akash_ch9_trig_65_attempts_v1";
+    const SESSION_ACTIVE_KEY = "akash_ch9_trig_65_active_session_v1";
+
+    // Application State
+    const state = {
+      student: { name: "", roll: "" },
+      answers: {},
+      currentIndex: 0,
+      reviewFilter: "all",
+      attemptNumber: 1,
+      reloadCount: 0,
+      answerChangeCount: 0,
+      startTimeObj: null,
+      startTimeFormatted: "",
+      durationLimitSec: 0,
+      elapsedSeconds: 0,
+      timerInterval: null,
+      lastResult: null
+    };
+
+    // Bangla Digit & Ordinal Helpers
+    const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+    function escHtml(t) {
+      return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function toBnNum(val) {
+      return String(val).replace(/\d/g, (d) => BN_DIGITS[Number(d)]);
+    }
+
+    function getAttemptOrdinalBn(n) {
+      if (n === 1) return "১ম বার";
+      if (n === 2) return "২য় বার";
+      if (n === 3) return "৩য় বার";
+      if (n === 4) return "৪র্থ বার";
+      if (n === 5) return "৫ম বার";
+      return `${toBnNum(n)}তম বার`;
+    }
+
+    function getAttemptOrdinalEn(n) {
+      const mod100 = n % 100;
+      if (mod100 >= 11 && mod100 <= 13) return `${n}th Attempt`;
+      const mod10 = n % 10;
+      if (mod10 === 1) return `${n}st Attempt`;
+      if (mod10 === 2) return `${n}nd Attempt`;
+      if (mod10 === 3) return `${n}rd Attempt`;
+      return `${n}th Attempt`;
+    }
+
+    function formatBnTimestamp(dateObj) {
+      const monthsBn = [
+        "জানু", "ফেব্রু", "মার্চ", "এপ্রিল", "মে", "জুন",
+        "জুলাই", "আগস্ট", "সেপ্টে", "অক্টো", "নভে", "ডিসে"
+      ];
+      const day = toBnNum(String(dateObj.getDate()).padStart(2, "0"));
+      const month = monthsBn[dateObj.getMonth()];
+      const year = toBnNum(dateObj.getFullYear());
+      let hours = dateObj.getHours();
+      const ampm = hours >= 12 ? "PM" : "AM";
+      hours = hours % 12;
+      if (hours === 0) hours = 12;
+      const hh = toBnNum(String(hours).padStart(2, "0"));
+      const mm = toBnNum(String(dateObj.getMinutes()).padStart(2, "0"));
+      const ss = toBnNum(String(dateObj.getSeconds()).padStart(2, "0"));
+      return `${day} ${month}, ${year}, ${hh}:${mm}:${ss} ${ampm}`;
+    }
+
+    function formatDurationBn(totalSec) {
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      return `${toBnNum(mins)} মিনিট ${toBnNum(secs)} সেকেন্ড`;
+    }
+
+    function formatTimerDigital(totalSec) {
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function generateVerificationCode(attemptNum, score, name, roll) {
+      const attPart = `ATT${attemptNum}`;
+      const scPart = `SC${String(score).padStart(2, "0")}`;
+      const seed = `${name}|${roll}|${attemptNum}|${score}|${Date.now()}`;
+      let hash = 2166136261;
+      for (let i = 0; i < seed.length; i++) {
+        hash ^= seed.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      const hex = (hash >>> 0).toString(16).toUpperCase().padStart(8, "0").slice(0, 4);
+      return `EXAM-${attPart}-${scPart}-${hex}`;
+    }
+
+    // LocalStorage & SessionStorage Tracking Helpers
+    function getStoredAttemptCount() {
+      try {
+        return Number(localStorage.getItem(STORAGE_ATTEMPTS_KEY) || "0");
+      } catch (e) {
+        return 0;
+      }
+    }
+
+    function incrementStoredAttemptCount() {
+      try {
+        const next = getStoredAttemptCount() + 1;
+        localStorage.setItem(STORAGE_ATTEMPTS_KEY, String(next));
+        return next;
+      } catch (e) {
+        return state.attemptNumber;
+      }
+    }
+
+    function saveActiveSession() {
+      try {
+        sessionStorage.setItem(
+          SESSION_ACTIVE_KEY,
+          JSON.stringify({
+            active: true,
+            student: state.student,
+            answers: state.answers,
+            currentIndex: state.currentIndex,
+            attemptNumber: state.attemptNumber,
+            reloadCount: state.reloadCount,
+            answerChangeCount: state.answerChangeCount,
+            startTimeMs: state.startTimeObj ? state.startTimeObj.getTime() : Date.now(),
+            startTimeFormatted: state.startTimeFormatted,
+            durationLimitSec: state.durationLimitSec
+          })
+        );
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    function clearActiveSession() {
+      try {
+        sessionStorage.removeItem(SESSION_ACTIVE_KEY);
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    // DOM References
+    const entryScreen = document.getElementById("entryScreen");
+    const examScreen = document.getElementById("examScreen");
+    const resultScreen = document.getElementById("resultScreen");
+    const examProgressBarWrap = document.getElementById("examProgressBarWrap");
+    const headerTimerBadge = document.getElementById("headerTimerBadge");
+    const questionsContainer = document.getElementById("questionsContainer");
+    const reviewContainer = document.getElementById("reviewContainer");
+
+    function showNotice(msg) {
+      const box = document.getElementById("globalNotice");
+      document.getElementById("globalNoticeText").innerHTML = msg;
+      box.classList.remove("hidden");
+    }
+
+    function hideNotice() {
+      document.getElementById("globalNotice").classList.add("hidden");
+    }
+
+    document.getElementById("closeNoticeBtn").addEventListener("click", hideNotice);
+
+    function stopExamTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function startExamTimer(limitSeconds, initialElapsed = 0) {
+      stopExamTimer();
+      state.durationLimitSec = limitSeconds;
+      state.elapsedSeconds = initialElapsed;
+
+      const timerEl = document.getElementById("liveTimerDisplay");
+      timerEl.textContent =
+        state.durationLimitSec > 0
+          ? formatTimerDigital(Math.max(0, state.durationLimitSec - state.elapsedSeconds))
+          : formatTimerDigital(state.elapsedSeconds);
+
+      state.timerInterval = setInterval(() => {
+        state.elapsedSeconds = Math.max(
+          0,
+          Math.floor((Date.now() - state.startTimeObj.getTime()) / 1000)
+        );
+        if (state.durationLimitSec > 0) {
+          const remaining = Math.max(0, state.durationLimitSec - state.elapsedSeconds);
+          timerEl.textContent = formatTimerDigital(remaining);
+          if (remaining === 0) {
+            stopExamTimer();
+            showNotice("⏰ নির্ধারিত সময় শেষ হয়েছে! আপনার পরীক্ষা স্বয়ংক্রিয়ভাবে জমা হচ্ছে...");
+            finalizeAndSubmitExam();
+          }
+        } else {
+          timerEl.textContent = formatTimerDigital(state.elapsedSeconds);
+        }
+      }, 1000);
+    }
+
+    function getAnsweredCount() {
+      return Object.keys(state.answers).length;
+    }
+
+    function updateProgressUI() {
+      const ansCount = getAnsweredCount();
+      const total = QUESTIONS.length;
+      const pct = Math.round((ansCount / total) * 100);
+
+      document.getElementById("answeredCountText").textContent = ansCount;
+      document.getElementById("bottomAnsweredCount").textContent = toBnNum(ansCount);
+      document.getElementById("currentQIndicator").textContent = toBnNum(state.currentIndex + 1);
+      document.getElementById("progressFill").style.width = `${pct}%`;
+
+      const prevBtn = document.getElementById("prevQuestionBtn");
+      const nextBtn = document.getElementById("nextQuestionBtn");
+      prevBtn.disabled = state.currentIndex <= 0;
+      if (state.currentIndex >= total - 1) {
+        nextBtn.textContent = "শেষ প্রশ্ন ✓";
+      } else {
+        nextBtn.textContent = "পরবর্তী প্রশ্ন →";
+      }
+    }
+
+    function goToQuestion(idx) {
+      const clamped = Math.max(0, Math.min(QUESTIONS.length - 1, idx));
+      state.currentIndex = clamped;
+      saveActiveSession();
+      renderExamQuestion();
+    }
+
+    function renderExamQuestion() {
+      questionsContainer.innerHTML = "";
+      const idx = state.currentIndex;
+      const qObj = QUESTIONS[idx];
+      if (!qObj) return;
+
+      const selectedOpt = state.answers[idx] || null;
+      const isAnswered = Boolean(selectedOpt);
+
+      const card = document.createElement("article");
+      card.id = `exam-q-${idx}`;
+      card.className = "card-box p-5 sm:p-6";
+
+      const headerRow = document.createElement("div");
+      headerRow.className = "flex items-center justify-between gap-2 mb-3";
+
+      const qStepTag = document.createElement("span");
+      qStepTag.className = "text-xs sm:text-sm font-bold text-indigo-600 mono-num";
+      qStepTag.textContent = `প্রশ্ন ${toBnNum(qObj.id)} / ৬৫`;
+
+      const badge = document.createElement("span");
+      badge.className = isAnswered
+        ? "text-xs font-bold px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 shrink-0"
+        : "text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-600 shrink-0";
+      badge.textContent = isAnswered ? `উত্তর দেওয়া হয়েছে: ${OPT_LABELS_BN[selectedOpt]}` : "উত্তর দেওয়া হয়নি";
+
+      headerRow.appendChild(qStepTag);
+      headerRow.appendChild(badge);
+      card.appendChild(headerRow);
+
+      const qTitle = document.createElement("h3");
+      qTitle.className = "text-base sm:text-lg font-bold text-slate-900 leading-relaxed whitespace-pre-line mb-4";
+      qTitle.textContent = `${toBnNum(qObj.id)}। ${qObj.q}`;
+      card.appendChild(qTitle);
+
+      if (qObj.img) {
+        const im = document.createElement("img");
+        im.src = IMGS[qObj.img];
+        im.alt = "chitro";
+        im.className = "block mx-auto mb-4 rounded-lg border border-slate-200 w-full max-w-[320px] bg-white";
+        card.appendChild(im);
+      }
+
+      const optsGrid = document.createElement("div");
+      optsGrid.className = "grid grid-cols-1 gap-2.5";
+
+      ["a", "b", "c", "d"].forEach((optKey) => {
+        const optText = qObj.options[optKey];
+        const isSelected = selectedOpt === optKey;
+
+        const optBtn = document.createElement("button");
+        optBtn.type = "button";
+        optBtn.className = `option-row w-full text-left p-3.5 flex items-center gap-3 cursor-pointer ${
+          isSelected ? "selected" : ""
+        }`;
+        optBtn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+
+        const optBadge = document.createElement("span");
+        optBadge.className =
+          "opt-badge w-8 h-8 text-sm font-bold flex items-center justify-center shrink-0";
+        optBadge.textContent = OPT_LABELS_BN[optKey];
+
+        const optLabel = document.createElement("span");
+        optLabel.className = "text-sm sm:text-base font-medium leading-snug break-words";
+        optLabel.textContent = optText;
+
+        optBtn.appendChild(optBadge);
+        optBtn.appendChild(optLabel);
+
+        optBtn.addEventListener("click", () => {
+          const prevChoice = state.answers[idx] || null;
+          if (prevChoice === optKey) {
+            delete state.answers[idx];
+            state.answerChangeCount += 1;
+          } else {
+            if (prevChoice !== null && prevChoice !== optKey) {
+              state.answerChangeCount += 1;
+            }
+            state.answers[idx] = optKey;
+          }
+          saveActiveSession();
+          updateProgressUI();
+
+          const nowSelected = state.answers[idx] || null;
+          badge.className = nowSelected
+            ? "text-xs font-bold px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 shrink-0"
+            : "text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-600 shrink-0";
+          badge.textContent = nowSelected
+            ? `উত্তর দেওয়া হয়েছে: ${OPT_LABELS_BN[nowSelected]}`
+            : "উত্তর দেওয়া হয়নি";
+
+          optsGrid.querySelectorAll("button").forEach((b, bIdx) => {
+            const key = ["a", "b", "c", "d"][bIdx];
+            const active = nowSelected === key;
+            b.className = `option-row w-full text-left p-3.5 flex items-center gap-3 cursor-pointer ${
+              active ? "selected" : ""
+            }`;
+            b.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+        });
+
+        optsGrid.appendChild(optBtn);
+      });
+
+      card.appendChild(optsGrid);
+      questionsContainer.appendChild(card);
+      updateProgressUI();
+    }
+
+    // Begin Exam Session Helper
+    function launchExamSession(isResume = false) {
+      entryScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      examScreen.classList.remove("hidden");
+      examProgressBarWrap.classList.remove("hidden");
+      headerTimerBadge.classList.remove("hidden");
+
+      const metaText = `${state.student.name} (রোল: ${state.student.roll}) • ${getAttemptOrdinalBn(
+        state.attemptNumber
+      )} চেষ্টা`;
+      document.getElementById("headerStudentInfo").textContent = metaText;
+      document.getElementById("examCandidateMeta").textContent = metaText;
+
+      renderExamQuestion();
+
+      const elapsedSoFar = isResume
+        ? Math.max(0, Math.floor((Date.now() - state.startTimeObj.getTime()) / 1000))
+        : 0;
+      startExamTimer(state.durationLimitSec, elapsedSoFar);
+    }
+
+    // Restore Active Session if Page Reloaded Mid-Exam
+    (function initAppOnLoad() {
+      const prevAttempts = getStoredAttemptCount();
+      if (prevAttempts > 0) {
+        const badge = document.getElementById("previousAttemptBadge");
+        badge.textContent = `পূর্ববর্তী চেষ্টা: ${toBnNum(prevAttempts)} বার`;
+        badge.classList.remove("hidden");
+      }
+
+      try {
+        const savedRaw = sessionStorage.getItem(SESSION_ACTIVE_KEY);
+        if (savedRaw) {
+          const parsed = JSON.parse(savedRaw);
+          if (parsed && parsed.active && parsed.student && parsed.student.name) {
+            state.student = parsed.student;
+            state.answers = parsed.answers || {};
+            state.currentIndex = Number.isInteger(parsed.currentIndex)
+              ? Math.max(0, Math.min(QUESTIONS.length - 1, parsed.currentIndex))
+              : 0;
+            state.attemptNumber = parsed.attemptNumber || prevAttempts + 1;
+            state.reloadCount = (parsed.reloadCount || 0) + 1;
+            state.answerChangeCount = parsed.answerChangeCount || 0;
+            state.startTimeObj = new Date(parsed.startTimeMs || Date.now());
+            state.startTimeFormatted =
+              parsed.startTimeFormatted || formatBnTimestamp(state.startTimeObj);
+            state.durationLimitSec = parsed.durationLimitSec || 0;
+
+            saveActiveSession();
+            launchExamSession(true);
+            showNotice(
+              `⚠️ পরীক্ষা চলাকালীন পেজ রিলোড শনাক্ত হয়েছে (মোট রিলোড: ${toBnNum(
+                state.reloadCount
+              )} বার)। আপনার পূর্বের উত্তরসমূহ সংরক্ষিত আছে।`
+            );
+          }
+        }
+      } catch (e) {
+        // Ignore storage errors
+      }
+    })();
+
+    // Student Entry Form Submit
+    document.getElementById("studentEntryForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      hideNotice();
+
+      const nameInput = document.getElementById("studentName");
+      const rollInput = document.getElementById("studentRoll");
+      const durationSelect = document.getElementById("examDurationSelect");
+
+      const nameVal = nameInput.value.trim();
+      const rollVal = rollInput.value.trim();
+      const durationMinutes = Number(durationSelect ? durationSelect.value : 0);
+
+      let valid = true;
+      if (!nameVal) {
+        document.getElementById("nameError").classList.remove("hidden");
+        nameInput.focus();
+        valid = false;
+      } else {
+        document.getElementById("nameError").classList.add("hidden");
+      }
+
+      if (!rollVal) {
+        document.getElementById("rollError").classList.remove("hidden");
+        if (valid) rollInput.focus();
+        valid = false;
+      } else {
+        document.getElementById("rollError").classList.add("hidden");
+      }
+
+      if (!valid) return;
+
+      state.student = { name: nameVal, roll: rollVal };
+      state.answers = {};
+      state.currentIndex = 0;
+      state.attemptNumber = getStoredAttemptCount() + 1;
+      state.reloadCount = 0;
+      state.answerChangeCount = 0;
+      state.startTimeObj = new Date();
+      state.startTimeFormatted = formatBnTimestamp(state.startTimeObj);
+      state.durationLimitSec = durationMinutes > 0 ? durationMinutes * 60 : 0;
+
+      saveActiveSession();
+      launchExamSession(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Keep mobile zoom reset cleanly on input focus/blur
+    ["studentName", "studentRoll"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("focus", () => {
+          el.style.zoom = "1";
+          el.style.transform = "none";
+        });
+        el.addEventListener("blur", () => {
+          if (window.visualViewport && window.visualViewport.scale > 1) {
+            window.scrollTo(window.scrollX, window.scrollY);
+          }
+        });
+      }
+    });
+
+    // Previous & Next Single-Question Navigation
+    document.getElementById("prevQuestionBtn").addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        goToQuestion(state.currentIndex - 1);
+      }
+    });
+
+    document.getElementById("nextQuestionBtn").addEventListener("click", () => {
+      if (state.currentIndex < QUESTIONS.length - 1) {
+        goToQuestion(state.currentIndex + 1);
+      } else {
+        handleRequestSubmit();
+      }
+    });
+
+    // Submit Confirmation Flow
+    function handleRequestSubmit() {
+      const answered = getAnsweredCount();
+      const total = QUESTIONS.length;
+      const unanswered = total - answered;
+      document.getElementById("confirmSubmitStats").innerHTML =
+        `আপনি <strong>${toBnNum(answered)}</strong> টি প্রশ্নের উত্তর দিয়েছেন এবং <strong>${toBnNum(
+          unanswered
+        )}</strong> টি প্রশ্ন উত্তরহীন রেখেছেন (মোট ৬৫টি)।`;
+      document.getElementById("confirmSubmitModal").classList.remove("hidden");
+    }
+
+    document.getElementById("topSubmitExamBtn").addEventListener("click", handleRequestSubmit);
+    document.getElementById("bottomSubmitExamBtn").addEventListener("click", handleRequestSubmit);
+    document.getElementById("cancelSubmitModalBtn").addEventListener("click", () => {
+      document.getElementById("confirmSubmitModal").classList.add("hidden");
+    });
+
+    // Finalize Exam, Compute Score, Update Verification Card & Send Mail
+    function finalizeAndSubmitExam() {
+      stopExamTimer();
+      clearActiveSession();
+      document.getElementById("confirmSubmitModal").classList.add("hidden");
+
+      const completedAttemptNum = incrementStoredAttemptCount();
+      const endTimeObj = new Date();
+      const endTimeFormatted = formatBnTimestamp(endTimeObj);
+      const totalElapsed = Math.max(
+        1,
+        Math.floor((endTimeObj.getTime() - state.startTimeObj.getTime()) / 1000)
+      );
+      const durationBn = formatDurationBn(totalElapsed);
+
+      let correct = 0;
+      let wrong = 0;
+      let unanswered = 0;
+
+      const detailedItems = QUESTIONS.map((qObj, idx) => {
+        const chosen = state.answers[idx] || null;
+        let status = "unanswered";
+        if (!chosen) {
+          unanswered += 1;
+          status = "unanswered";
+        } else if (chosen === qObj.ans) {
+          correct += 1;
+          status = "correct";
+        } else {
+          wrong += 1;
+          status = "wrong";
+        }
+
+        return {
+          id: qObj.id,
+          img: qObj.img || "",
+          q: qObj.q,
+          options: qObj.options,
+          chosen,
+          chosenText: chosen ? `${OPT_LABELS_BN[chosen]}. ${qObj.options[chosen]}` : "উত্তর দেননি",
+          ans: qObj.ans,
+          ansText: `${OPT_LABELS_BN[qObj.ans]}. ${qObj.options[qObj.ans]}`,
+          exp: qObj.exp,
+          status
+        };
+      });
+
+      const total = QUESTIONS.length;
+      const percentage = ((correct / total) * 100).toFixed(2);
+      const verificationCode = generateVerificationCode(
+        completedAttemptNum,
+        correct,
+        state.student.name,
+        state.student.roll
+      );
+
+      const resultObj = {
+        instructor: INSTRUCTOR_NAME,
+        student: { ...state.student },
+        attemptNum: completedAttemptNum,
+        attemptBn: getAttemptOrdinalBn(completedAttemptNum),
+        attemptEn: getAttemptOrdinalEn(completedAttemptNum),
+        reloadCount: state.reloadCount,
+        answerChangeCount: state.answerChangeCount,
+        startTimeFormatted: state.startTimeFormatted,
+        endTimeFormatted,
+        durationBn,
+        verificationCode,
+        score: correct,
+        total,
+        percentage,
+        correct,
+        wrong,
+        unanswered,
+        items: detailedItems
+      };
+
+      state.lastResult = resultObj;
+      state.reviewFilter = "all";
+
+      // Switch UI Screens
+      examScreen.classList.add("hidden");
+      examProgressBarWrap.classList.add("hidden");
+      headerTimerBadge.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+
+      // Populate Top Emerald Verification Card
+      document.getElementById("attemptTopPill").textContent = `${resultObj.attemptBn} চেষ্টা ✓`;
+      document.getElementById("trkStudentName").textContent = resultObj.student.name;
+      document.getElementById("trkStudentRoll").textContent = resultObj.student.roll;
+      document.getElementById("trkAttemptText").textContent = `${resultObj.attemptBn} (${resultObj.attemptEn})`;
+      document.getElementById("trkReloadCount").textContent = `${toBnNum(resultObj.reloadCount)} বার`;
+      document.getElementById("trkChangeCount").textContent = `${toBnNum(resultObj.answerChangeCount)} বার`;
+      document.getElementById("trkTimeTaken").textContent = resultObj.durationBn;
+      document.getElementById("trkStartTime").textContent = resultObj.startTimeFormatted;
+      document.getElementById("trkEndTime").textContent = resultObj.endTimeFormatted;
+      document.getElementById("trkVerificationCode").textContent = resultObj.verificationCode;
+
+      // Populate Score Summary Card
+      document.getElementById("sumScoreText").textContent = `${toBnNum(correct)}/${toBnNum(total)}`;
+      document.getElementById("sumCorrectText").textContent = toBnNum(correct);
+      document.getElementById("sumWrongText").textContent = toBnNum(wrong);
+      document.getElementById("sumUnansweredText").textContent = toBnNum(unanswered);
+
+      const pctNum = Number(percentage);
+      const feedbackEl = document.getElementById("performanceFeedbackBox");
+      if (pctNum >= 80) {
+        feedbackEl.textContent = "অসাধারণ ফলাফল! ত্রিকোণমিতি অধ্যায়ে আপনার প্রস্তুতি অত্যন্ত দৃঢ়।";
+      } else if (pctNum >= 50) {
+        feedbackEl.textContent = "ভালো চেষ্টা! ভুল হওয়া প্রশ্নগুলোর ব্যাখ্যা নিচে দেখে নিলে আরও ভালো করবেন।";
+      } else {
+        feedbackEl.textContent = "এই অধ্যায়ের ত্রিকোণমিতিক অনুপাত, অভেদ ও পূরক কোণ অংশগুলো পুনরায় পড়ে আবার চেষ্টা করুন।";
+      }
+
+      // Populate Filter Tab Counts
+      document.getElementById("tabAllCount").textContent = toBnNum(total);
+      document.getElementById("tabWrongCount").textContent = toBnNum(wrong);
+      document.getElementById("tabUnansweredCount").textContent = toBnNum(unanswered);
+      document.getElementById("tabCorrectCount").textContent = toBnNum(correct);
+
+      renderReviewList();
+      sendResultViaFormSubmit(resultObj, TARGET_EMAIL);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("confirmSubmitActionBtn").addEventListener("click", finalizeAndSubmitExam);
+
+    function buildEmailSummaryText(res) {
+      const wrongNums = res.items
+        .filter((it) => it.status === "wrong")
+        .map((it) => `${toBnNum(it.id)} (আপনার উত্তর: ${it.chosenText}, সঠিক: ${it.ansText})`)
+        .join("\n");
+
+      const unansweredNums = res.items
+        .filter((it) => it.status === "unanswered")
+        .map((it) => toBnNum(it.id))
+        .join(", ");
+
+      return [
+        `অধ্যায় ৯: ত্রিকোণমিতিক অনুপাত (মোট ৬৫টি প্রশ্ন)`,
+        `Instructor: ${res.instructor}`,
+        `Verification Code: ${res.verificationCode}`,
+        `----------------------------------------`,
+        `শিক্ষার্থীর নাম: ${res.student.name}`,
+        `রোল / আইডি: ${res.student.roll}`,
+        `মোট চেষ্টার সংখ্যা: ${res.attemptBn} (${res.attemptEn})`,
+        `পেজ রিলোড / রিফ্রেশ: ${toBnNum(res.reloadCount)} বার`,
+        `উত্তর পরিবর্তন: ${toBnNum(res.answerChangeCount)} বার`,
+        `ব্যয়িত সময়: ${res.durationBn}`,
+        `শুরু: ${res.startTimeFormatted}`,
+        `জমা: ${res.endTimeFormatted}`,
+        `----------------------------------------`,
+        `প্রাপ্ত নম্বর: ${toBnNum(res.score)} / ${toBnNum(res.total)} (${res.percentage}%)`,
+        `সঠিক উত্তর: ${toBnNum(res.correct)} | ভুল উত্তর: ${toBnNum(res.wrong)} | উত্তর দেননি: ${toBnNum(res.unanswered)}`,
+        `----------------------------------------`,
+        `ভুল উত্তরসমূহ (${toBnNum(res.wrong)}টি):`,
+        wrongNums || "নেই",
+        `----------------------------------------`,
+        `উত্তরহীন প্রশ্ন নম্বর (${toBnNum(res.unanswered)}টি): ${unansweredNums || "নেই"}`
+      ].join("\n");
+    }
+
+    async function sendResultViaFormSubmit(res, recipientEmail) {
+      const statusBox = document.getElementById("emailStatusMessage");
+      const mailtoBtn = document.getElementById("mailtoDirectBtn");
+
+      const subject = `Ch-9 Trigonometry MCQ Result | ${res.student.name} (Roll: ${res.student.roll}) | ${res.score}/${res.total} [${res.verificationCode}]`;
+      const summaryBody = buildEmailSummaryText(res);
+
+      mailtoBtn.href = `mailto:${encodeURIComponent(recipientEmail)}?subject=${encodeURIComponent(
+        subject
+      )}&body=${encodeURIComponent(summaryBody)}`;
+
+      statusBox.innerHTML = `⏳ <strong>${recipientEmail}</strong> মেইলে সম্পূর্ণ ফলাফল ও তথ্য পাঠানো হচ্ছে...`;
+
+      try {
+        const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(recipientEmail)}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify({
+            _subject: subject,
+            Instructor: res.instructor,
+            Verification_Code: res.verificationCode,
+            Student_Name: res.student.name,
+            Roll_ID: res.student.roll,
+            Attempt: `${res.attemptBn} (${res.attemptEn})`,
+            Page_Reloads: `${res.reloadCount}`,
+            Answer_Changes: `${res.answerChangeCount}`,
+            Time_Taken: res.durationBn,
+            Start_Time: res.startTimeFormatted,
+            Submit_Time: res.endTimeFormatted,
+            Score: `${res.score} / ${res.total} (${res.percentage}%)`,
+            Correct_Answers: `${res.correct}`,
+            Wrong_Answers: `${res.wrong}`,
+            Unanswered: `${res.unanswered}`,
+            Full_Report: summaryBody
+          })
+        });
+
+        const data = await response.json();
+        if (response.ok && (data.success === "true" || data.success === true)) {
+          statusBox.innerHTML = `✅ <strong>${recipientEmail}</strong> মেইলে সম্পূর্ণ ফলাফল ও তথ্য পাঠানো হয়েছে!<span class="block text-xs text-emerald-800 mt-0.5">(প্রথমবার ব্যবহারে FormSubmit থেকে আসা ভেরিফিকেশন লিংকটি ইনবক্স/স্প্যাম থেকে একবার Confirm করে নেবেন)</span>`;
+          return;
+        }
+        throw new Error("FormSubmit AJAX returned error");
+      } catch (err) {
+        statusBox.innerHTML = `✅ ফলাফল প্রস্তুত হয়েছে! স্বয়ংক্রিয় মেইল ব্লক হলে ডানপাশের <strong>"সরাসরি মেইল করুন"</strong> বাটনে ক্লিক করে <strong>${recipientEmail}</strong> ঠিকানায় পাঠিয়ে দিন।`;
+      }
+    }
+
+    document.getElementById("resendEmailBtn").addEventListener("click", () => {
+      if (!state.lastResult) return;
+      const mailVal = document.getElementById("instructorMailDisplay").value.trim() || TARGET_EMAIL;
+      sendResultViaFormSubmit(state.lastResult, mailVal);
+    });
+
+    // Render Detailed Review Cards with Explanations
+    function renderReviewList() {
+      if (!state.lastResult) return;
+      reviewContainer.innerHTML = "";
+
+      const filtered = state.lastResult.items.filter((it) => {
+        if (state.reviewFilter === "all") return true;
+        return it.status === state.reviewFilter;
+      });
+
+      if (filtered.length === 0) {
+        const emptyBox = document.createElement("div");
+        emptyBox.className = "card-box p-6 text-center text-sm font-semibold text-slate-600";
+        emptyBox.textContent = "এই ক্যাটাগরিতে কোনো প্রশ্ন নেই।";
+        reviewContainer.appendChild(emptyBox);
+        return;
+      }
+
+      filtered.forEach((it) => {
+        const card = document.createElement("article");
+        card.className = "card-box p-4 sm:p-6";
+
+        let statusBadgeClass = "bg-slate-100 text-slate-700";
+        let statusText = "উত্তরহীন";
+        if (it.status === "correct") {
+          statusBadgeClass = "bg-emerald-100 text-emerald-800";
+          statusText = "সঠিক উত্তর ✓";
+        } else if (it.status === "wrong") {
+          statusBadgeClass = "bg-rose-100 text-rose-800";
+          statusText = "ভুল উত্তর ✕";
+        }
+
+        const topRow = document.createElement("div");
+        topRow.className = "flex items-center justify-between gap-2 mb-2";
+
+        const qNumTag = document.createElement("span");
+        qNumTag.className = "text-xs sm:text-sm font-bold text-indigo-600";
+        qNumTag.textContent = `প্রশ্ন ${toBnNum(it.id)}`;
+
+        const statusBadge = document.createElement("span");
+        statusBadge.className = `text-xs font-bold px-3 py-1 rounded-full ${statusBadgeClass}`;
+        statusBadge.textContent = statusText;
+
+        topRow.appendChild(qNumTag);
+        topRow.appendChild(statusBadge);
+        card.appendChild(topRow);
+
+        const qTitle = document.createElement("h4");
+        qTitle.className = "text-sm sm:text-base font-bold text-slate-900 leading-relaxed whitespace-pre-line mb-3.5";
+        qTitle.textContent = it.q;
+        card.appendChild(qTitle);
+
+        if (it.img) {
+          const im = document.createElement("img");
+          im.src = IMGS[it.img];
+          im.alt = "chitro";
+          im.className = "block mx-auto mb-3.5 rounded-lg border border-slate-200 w-full max-w-[280px] bg-white";
+          card.appendChild(im);
+        }
+
+        // 4 Options List (ক, খ, গ, ঘ)
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "space-y-2 mb-4";
+
+        ["a", "b", "c", "d"].forEach((k) => {
+          const isCorrect = it.ans === k;
+          const isChosen = it.chosen === k;
+
+          let rowStyle = "border border-slate-200 bg-white text-slate-800";
+          let tagHtml = "";
+
+          if (isCorrect && isChosen) {
+            rowStyle = "border-2 border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
+            tagHtml = `<span class="text-xs font-bold text-emerald-700 shrink-0">✓ আপনার ও সঠিক উত্তর</span>`;
+          } else if (isCorrect) {
+            rowStyle = "border-2 border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
+            tagHtml = `<span class="text-xs font-bold text-emerald-700 shrink-0">✓ সঠিক উত্তর</span>`;
+          } else if (isChosen) {
+            rowStyle = "border-2 border-rose-500 bg-rose-50 text-rose-950 font-semibold";
+            tagHtml = `<span class="text-xs font-bold text-rose-700 shrink-0">✕ আপনার ভুল উত্তর</span>`;
+          }
+
+          const optDiv = document.createElement("div");
+          optDiv.className = `rounded-xl px-3.5 py-2.5 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-2 ${rowStyle}`;
+          optDiv.innerHTML = `<span><strong>${OPT_LABELS_BN[k]}.</strong> ${escHtml(it.options[k])}</span>${tagHtml}`;
+          optsWrap.appendChild(optDiv);
+        });
+
+        card.appendChild(optsWrap);
+
+        // Explanation Box ("ব্যাখ্যা:")
+        const expBox = document.createElement("div");
+        expBox.className = "rounded-xl bg-indigo-50/75 border-l-4 border-indigo-600 p-3.5 text-xs sm:text-sm text-slate-800 leading-relaxed space-y-1";
+        expBox.innerHTML = `
+          <div class="font-bold text-indigo-950">
+            সঠিক উত্তর: <span class="text-emerald-700">${escHtml(it.ansText)}</span>
+            ${
+              it.status === "wrong"
+                ? `<span class="text-rose-700 font-semibold block sm:inline sm:ml-2">• আপনি দিয়েছিলেন: ${escHtml(it.chosenText)}</span>`
+                : ""
+            }
+          </div>
+          <div><strong class="text-indigo-800">ব্যাখ্যা:</strong> ${it.exp}</div>
+        `;
+        card.appendChild(expBox);
+
+        reviewContainer.appendChild(card);
+      });
+    }
+
+    // Filter Pills Click Handler
+    document.querySelectorAll(".review-filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.reviewFilter = btn.dataset.reviewFilter;
+        document.querySelectorAll(".review-filter-btn").forEach((b) => {
+          const active = b.dataset.reviewFilter === state.reviewFilter;
+          b.className = active
+            ? "review-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-xs cursor-pointer"
+            : "review-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 cursor-pointer";
+        });
+        renderReviewList();
+      });
+    });
+
+    // Scroll to Review Section Button
+    document.getElementById("scrollToReviewBtn").addEventListener("click", () => {
+      document.getElementById("reviewSectionAnchor").scrollIntoView({ behavior: "smooth" });
+    });
+
+    // Retake Exam Button (Counts as New Attempt)
+    document.getElementById("retakeExamBtn").addEventListener("click", () => {
+      state.answers = {};
+      state.currentIndex = 0;
+      state.lastResult = null;
+      const prevAttempts = getStoredAttemptCount();
+      const badge = document.getElementById("previousAttemptBadge");
+      if (prevAttempts > 0) {
+        badge.textContent = `পূর্ববর্তী চেষ্টা: ${toBnNum(prevAttempts)} বার`;
+        badge.classList.remove("hidden");
+      }
+      resultScreen.classList.add("hidden");
+      entryScreen.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "SSC student profile and daily study target settings.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Google user UID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Student display name (1 to 80 characters)."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional Google profile photo URL (up to 500 characters)."
+        },
+        "dailyGoalMinutes": {
+          "type": "integer",
+          "description": "Daily study target in minutes (15 to 720)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set on profile creation via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "displayName", "dailyGoalMinutes", "createdAt", "updatedAt"]
+    },
+    "StudyLog": {
+      "title": "Study Log",
+      "description": "A logged daily study session for an SSC subject.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Google user UID."
+        },
+        "subjectId": {
+          "type": "string",
+          "description": "SSC subject identifier (e.g. physics, general_math)."
+        },
+        "subjectTitle": {
+          "type": "string",
+          "description": "Display title of the subject (1 to 80 characters)."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Local study date in YYYY-MM-DD format."
+        },
+        "minutes": {
+          "type": "integer",
+          "description": "Studied duration in minutes (1 to 720)."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional study session notes (up to 300 characters)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set on creation via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "subjectId", "subjectTitle", "dateKey", "minutes", "createdAt", "updatedAt"]
+    },
+    "ExamSchedule": {
+      "title": "Exam Schedule",
+      "description": "Scheduled upcoming SSC exam or mock assessment entry.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Google user UID."
+        },
+        "subjectId": {
+          "type": "string",
+          "description": "SSC subject identifier."
+        },
+        "subjectTitle": {
+          "type": "string",
+          "description": "Subject display title (1 to 80 characters)."
+        },
+        "examTitle": {
+          "type": "string",
+          "description": "Exam title or board mock name (1 to 100 characters)."
+        },
+        "examDateEpochMs": {
+          "type": "integer",
+          "description": "Scheduled exam date as UTC epoch milliseconds."
+        },
+        "targetScore": {
+          "type": "integer",
+          "description": "Target percentage score (1 to 100)."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the student has completed this scheduled exam."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional preparation notes (up to 300 characters)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set on creation via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "subjectId", "subjectTitle", "examTitle", "examDateEpochMs", "targetScore", "completed", "createdAt", "updatedAt"]
+    },
+    "ExamResult": {
+      "title": "Exam Result",
+      "description": "Completed timed exam or practice assessment score record.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Google user UID."
+        },
+        "subjectId": {
+          "type": "string",
+          "description": "SSC subject identifier."
+        },
+        "subjectTitle": {
+          "type": "string",
+          "description": "Subject display title (1 to 80 characters)."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["EXAM", "PRACTICE"],
+          "description": "Assessment mode."
+        },
+        "correctCount": {
+          "type": "integer",
+          "description": "Number of correct answers (0 to 500)."
+        },
+        "totalCount": {
+          "type": "integer",
+          "description": "Total number of questions attempted (1 to 500)."
+        },
+        "percentage": {
+          "type": "integer",
+          "description": "Percentage score achieved (0 to 100)."
+        },
+        "durationSeconds": {
+          "type": "integer",
+          "description": "Time taken in seconds (0 to 43200)."
+        },
+        "gpaLabel": {
+          "type": "string",
+          "description": "SSC grade label (e.g. A+, A, A-, B, C, D, F)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set on creation via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "subjectId", "subjectTitle", "mode", "correctCount", "totalCount", "percentage", "durationSeconds", "gpaLabel", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated student profile and daily study goal settings."
+    },
+    "/users/{userId}/studyLogs/{logId}": {
+      "schema": { "$ref": "#/entities/StudyLog" },
+      "description": "User-scoped daily study hour log entries."
+    },
+    "/users/{userId}/examSchedules/{scheduleId}": {
+      "schema": { "$ref": "#/entities/ExamSchedule" },
+      "description": "User-scoped upcoming SSC exam schedules."
+    },
+    "/users/{userId}/examResults/{resultId}": {
+      "schema": { "$ref": "#/entities/ExamResult" },
+      "description": "User-scoped exam score history for celebration and analytics."
+    }
+  }
+}
