@@ -50,6 +50,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.auth.AuthScreen
+import com.example.auth.isFirebaseConfigured
 import com.example.auth.signOut
 import com.example.data.SscAssetRepository
 import com.example.data.StudentFirestoreRepository
@@ -82,28 +83,54 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun SscPrepRoot() {
-    var currentUser by remember { mutableStateOf(Firebase.auth.currentUser) }
+    val context = LocalContext.current
+    val firebaseReady = remember(context) { isFirebaseConfigured(context) }
+    var currentUser by remember(firebaseReady) {
+        mutableStateOf(if (firebaseReady) Firebase.auth.currentUser else null)
+    }
+    var offlineSessionActive by remember { mutableStateOf(false) }
 
-    DisposableEffect(Unit) {
-        val listener = FirebaseAuth.AuthStateListener { auth ->
-            currentUser = auth.currentUser
+    DisposableEffect(firebaseReady) {
+        if (!firebaseReady) {
+            onDispose { }
+        } else {
+            val listener = FirebaseAuth.AuthStateListener { auth ->
+                currentUser = auth.currentUser
+            }
+            Firebase.auth.addAuthStateListener(listener)
+            onDispose { Firebase.auth.removeAuthStateListener(listener) }
         }
-        Firebase.auth.addAuthStateListener(listener)
-        onDispose { Firebase.auth.removeAuthStateListener(listener) }
     }
 
-    if (currentUser == null) {
-        AuthScreen(onAuthSuccess = { currentUser = Firebase.auth.currentUser })
+    if (currentUser == null && !offlineSessionActive) {
+        AuthScreen(
+            onAuthSuccess = {
+                if (firebaseReady) {
+                    currentUser = Firebase.auth.currentUser
+                }
+            },
+            onContinueOffline = if (!firebaseReady) {
+                { offlineSessionActive = true }
+            } else null,
+        )
     } else {
-        val uid = currentUser!!.uid
+        val uid = currentUser?.uid ?: "offline_student"
         key(uid) {
-            AuthenticatedAppShell(currentUserId = uid)
+            AuthenticatedAppShell(
+                currentUserId = uid,
+                firebaseReady = firebaseReady,
+                onExitOffline = { offlineSessionActive = false },
+            )
         }
     }
 }
 
 @Composable
-private fun AuthenticatedAppShell(currentUserId: String) {
+private fun AuthenticatedAppShell(
+    currentUserId: String,
+    firebaseReady: Boolean,
+    onExitOffline: () -> Unit,
+) {
     val context = LocalContext.current.applicationContext
     val activityContext = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -115,7 +142,7 @@ private fun AuthenticatedAppShell(currentUserId: String) {
             initializer {
                 MainViewModel(
                     currentUserId = currentUserId,
-                    firestoreRepo = StudentFirestoreRepository(context),
+                    firestoreRepo = if (firebaseReady) StudentFirestoreRepository(context) else null,
                     assetRepo = SscAssetRepository(context),
                 )
             }
@@ -242,7 +269,11 @@ private fun AuthenticatedAppShell(currentUserId: String) {
                                 onGoToBooks = { viewModel.selectTab(MainTab.BOOKS) },
                                 onGoToTracker = { viewModel.selectTab(MainTab.TRACKER) },
                                 onSignOut = {
-                                    signOut(credentialManager = credentialManager, scope = scope)
+                                    if (firebaseReady) {
+                                        signOut(credentialManager = credentialManager, scope = scope)
+                                    } else {
+                                        onExitOffline()
+                                    }
                                 },
                             )
 

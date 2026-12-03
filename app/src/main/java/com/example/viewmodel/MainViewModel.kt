@@ -37,11 +37,20 @@ enum class MainTab {
 
 class MainViewModel(
     private val currentUserId: String,
-    private val firestoreRepo: StudentFirestoreRepository,
+    private val firestoreRepo: StudentFirestoreRepository?,
     private val assetRepo: SscAssetRepository,
 ) : ViewModel() {
 
-    val userProfileState: StateFlow<UiState<UserProfile?>> = firestoreRepo.observeUserProfile()
+    private val localProfileFlow = MutableStateFlow(
+        UserProfile(userId = currentUserId, displayName = "SSC Student", dailyGoalMinutes = 240L)
+    )
+    private val localStudyLogsFlow = MutableStateFlow<List<StudyLog>>(emptyList())
+    private val localSchedulesFlow = MutableStateFlow<List<ExamSchedule>>(emptyList())
+    private val localResultsFlow = MutableStateFlow<List<ExamResult>>(emptyList())
+
+    val userProfileState: StateFlow<UiState<UserProfile?>> = (
+        firestoreRepo?.observeUserProfile() ?: localProfileFlow
+        )
         .map<UserProfile?, UiState<UserProfile?>> { UiState.Success(it) }
         .catch { error ->
             val fsErr = generateSequence(error) { it.cause }
@@ -53,7 +62,9 @@ class MainViewModel(
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000L), UiState.Loading)
 
-    val studyLogsState: StateFlow<UiState<List<StudyLog>>> = firestoreRepo.observeStudyLogs()
+    val studyLogsState: StateFlow<UiState<List<StudyLog>>> = (
+        firestoreRepo?.observeStudyLogs() ?: localStudyLogsFlow
+        )
         .map<List<StudyLog>, UiState<List<StudyLog>>> { UiState.Success(it) }
         .catch { error ->
             val fsErr = generateSequence(error) { it.cause }
@@ -65,7 +76,9 @@ class MainViewModel(
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000L), UiState.Loading)
 
-    val examSchedulesState: StateFlow<UiState<List<ExamSchedule>>> = firestoreRepo.observeExamSchedules()
+    val examSchedulesState: StateFlow<UiState<List<ExamSchedule>>> = (
+        firestoreRepo?.observeExamSchedules() ?: localSchedulesFlow
+        )
         .map<List<ExamSchedule>, UiState<List<ExamSchedule>>> { UiState.Success(it) }
         .catch { error ->
             val fsErr = generateSequence(error) { it.cause }
@@ -77,7 +90,9 @@ class MainViewModel(
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000L), UiState.Loading)
 
-    val examResultsState: StateFlow<UiState<List<ExamResult>>> = firestoreRepo.observeExamResults()
+    val examResultsState: StateFlow<UiState<List<ExamResult>>> = (
+        firestoreRepo?.observeExamResults() ?: localResultsFlow
+        )
         .map<List<ExamResult>, UiState<List<ExamResult>>> { UiState.Success(it) }
         .catch { error ->
             val fsErr = generateSequence(error) { it.cause }
@@ -114,13 +129,19 @@ class MainViewModel(
     private var timerJob: Job? = null
 
     init {
-        val user = Firebase.auth.currentUser
-        if (user != null && user.uid == currentUserId) {
-            viewModelScope.launch {
-                firestoreRepo.ensureUserProfile(
-                    displayName = user.displayName ?: "SSC Student",
-                    photoUrl = user.photoUrl?.toString(),
-                )
+        if (firestoreRepo != null) {
+            val user = try {
+                Firebase.auth.currentUser
+            } catch (_: Exception) {
+                null
+            }
+            if (user != null && user.uid == currentUserId) {
+                viewModelScope.launch {
+                    firestoreRepo.ensureUserProfile(
+                        displayName = user.displayName ?: "SSC Student",
+                        photoUrl = user.photoUrl?.toString(),
+                    )
+                }
             }
         }
     }
@@ -196,10 +217,17 @@ class MainViewModel(
     }
 
     fun updateDailyGoal(minutes: Long) {
+        val clamped = minutes.coerceIn(15L, 720L)
+        val repo = firestoreRepo
+        if (repo == null) {
+            localProfileFlow.value = localProfileFlow.value.copy(dailyGoalMinutes = clamped)
+            _snackbarMessage.value = "Daily study target updated to ${clamped / 60}h ${clamped % 60}m"
+            return
+        }
         viewModelScope.launch {
-            val res = firestoreRepo.updateDailyGoal(minutes)
+            val res = repo.updateDailyGoal(clamped)
             _snackbarMessage.value = if (res.isSuccess) {
-                "Daily study target updated to ${minutes / 60}h ${minutes % 60}m"
+                "Daily study target updated to ${clamped / 60}h ${clamped % 60}m"
             } else {
                 res.exceptionOrNull()?.localizedMessage ?: "Failed to update daily target"
             }
@@ -213,8 +241,23 @@ class MainViewModel(
         minutes: Long,
         notes: String?,
     ) {
+        val repo = firestoreRepo
+        if (repo == null) {
+            val entry = StudyLog(
+                id = "local_${System.currentTimeMillis()}",
+                userId = currentUserId,
+                subjectId = subjectId,
+                subjectTitle = subjectTitle,
+                dateKey = dateKey,
+                minutes = minutes.coerceIn(1L, 720L),
+                notes = notes,
+            )
+            localStudyLogsFlow.value = listOf(entry) + localStudyLogsFlow.value
+            _snackbarMessage.value = "Logged ${entry.minutes} min for $subjectTitle"
+            return
+        }
         viewModelScope.launch {
-            val res = firestoreRepo.addStudyLog(subjectId, subjectTitle, dateKey, minutes, notes)
+            val res = repo.addStudyLog(subjectId, subjectTitle, dateKey, minutes, notes)
             _snackbarMessage.value = if (res.isSuccess) {
                 "Logged $minutes min for $subjectTitle"
             } else {
@@ -224,8 +267,13 @@ class MainViewModel(
     }
 
     fun deleteStudyLog(logId: String) {
+        val repo = firestoreRepo
+        if (repo == null) {
+            localStudyLogsFlow.value = localStudyLogsFlow.value.filterNot { it.id == logId }
+            return
+        }
         viewModelScope.launch {
-            val res = firestoreRepo.deleteStudyLog(logId)
+            val res = repo.deleteStudyLog(logId)
             if (res.isFailure) {
                 _snackbarMessage.value = res.exceptionOrNull()?.localizedMessage ?: "Failed to delete log"
             }
@@ -240,8 +288,25 @@ class MainViewModel(
         targetScore: Long,
         notes: String?,
     ) {
+        val repo = firestoreRepo
+        if (repo == null) {
+            val entry = ExamSchedule(
+                id = "local_${System.currentTimeMillis()}",
+                userId = currentUserId,
+                subjectId = subjectId,
+                subjectTitle = subjectTitle,
+                examTitle = examTitle,
+                examDateEpochMs = examDateEpochMs,
+                targetScore = targetScore.coerceIn(1L, 100L),
+                completed = false,
+                notes = notes,
+            )
+            localSchedulesFlow.value = (localSchedulesFlow.value + entry).sortedBy { it.examDateEpochMs }
+            _snackbarMessage.value = "Exam scheduled: $examTitle"
+            return
+        }
         viewModelScope.launch {
-            val res = firestoreRepo.addExamSchedule(
+            val res = repo.addExamSchedule(
                 subjectId = subjectId,
                 subjectTitle = subjectTitle,
                 examTitle = examTitle,
@@ -258,8 +323,15 @@ class MainViewModel(
     }
 
     fun toggleScheduleCompleted(scheduleId: String, completed: Boolean) {
+        val repo = firestoreRepo
+        if (repo == null) {
+            localSchedulesFlow.value = localSchedulesFlow.value.map {
+                if (it.id == scheduleId) it.copy(completed = completed) else it
+            }
+            return
+        }
         viewModelScope.launch {
-            val res = firestoreRepo.toggleScheduleCompleted(scheduleId, completed)
+            val res = repo.toggleScheduleCompleted(scheduleId, completed)
             if (res.isFailure) {
                 _snackbarMessage.value = res.exceptionOrNull()?.localizedMessage ?: "Failed to update schedule"
             }
@@ -267,8 +339,13 @@ class MainViewModel(
     }
 
     fun deleteExamSchedule(scheduleId: String) {
+        val repo = firestoreRepo
+        if (repo == null) {
+            localSchedulesFlow.value = localSchedulesFlow.value.filterNot { it.id == scheduleId }
+            return
+        }
         viewModelScope.launch {
-            val res = firestoreRepo.deleteExamSchedule(scheduleId)
+            val res = repo.deleteExamSchedule(scheduleId)
             if (res.isFailure) {
                 _snackbarMessage.value = res.exceptionOrNull()?.localizedMessage ?: "Failed to delete schedule"
             }
@@ -283,8 +360,28 @@ class MainViewModel(
         totalCount: Int,
         durationSeconds: Long,
     ) {
+        val repo = firestoreRepo
+        if (repo == null) {
+            val safeTotal = totalCount.coerceIn(1, 500)
+            val safeCorrect = correctCount.coerceIn(0, safeTotal)
+            val pct = ((safeCorrect * 100.0) / safeTotal).toInt().coerceIn(0, 100)
+            val entry = ExamResult(
+                id = "local_${System.currentTimeMillis()}",
+                userId = currentUserId,
+                subjectId = subjectId,
+                subjectTitle = subjectTitle,
+                mode = if (mode == "PRACTICE") "PRACTICE" else "EXAM",
+                correctCount = safeCorrect.toLong(),
+                totalCount = safeTotal.toLong(),
+                percentage = pct.toLong(),
+                durationSeconds = durationSeconds.coerceIn(0L, 43200L),
+                gpaLabel = SscCatalog.computeGpaLabel(pct),
+            )
+            localResultsFlow.value = listOf(entry) + localResultsFlow.value
+            return
+        }
         viewModelScope.launch {
-            val res = firestoreRepo.saveExamResult(
+            val res = repo.saveExamResult(
                 subjectId = subjectId,
                 subjectTitle = subjectTitle,
                 mode = mode,

@@ -1,7 +1,6 @@
 package com.example.data
 
 import android.content.Context
-import com.example.R
 import com.example.model.ExamResult
 import com.example.model.ExamSchedule
 import com.example.model.SscCatalog
@@ -23,11 +22,15 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.tasks.await
 
+private fun resolveFirestoreDatabaseId(context: Context): String {
+    val appCtx = context.applicationContext
+    val resId = appCtx.resources.getIdentifier("firestore_database_id", "string", appCtx.packageName)
+    return if (resId != 0) appCtx.getString(resId) else "(default)"
+}
+
 class StudentFirestoreRepository(private val db: FirebaseFirestore) {
     constructor(context: Context) : this(
-        FirebaseFirestore.getInstance(
-            context.applicationContext.getString(R.string.firestore_database_id)
-        )
+        FirebaseFirestore.getInstance(resolveFirestoreDatabaseId(context))
     )
 
     private val auth = Firebase.auth
